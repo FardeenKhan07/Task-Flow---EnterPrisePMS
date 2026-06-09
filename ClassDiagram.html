@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnterpriseProjectMS Class Diagram</title>
+    <!-- Use Mermaid v9 which supports standard script loading without ES modules -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/9.4.3/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px 40px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header p {
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        .diagram-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-download:hover {
+            background-color: #2980b9;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .diagram-container {
+                box-shadow: none;
+                border: none;
+            }
+
+            .btn-download,
+            .no-print {
+                display: none;
+            }
+
+            h2 {
+                border-bottom: 1px solid #000;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>EnterpriseProjectMS - System Class Diagram</h1>
+        <p class="no-print">This page maps out the components. Click Print below to download the PDF for your paper.</p>
+        <button class="btn-download" onclick="window.print();">🖨️ Save as PDF / Print</button>
+    </div>
+
+    <h2>1. Domain Entities Model</h2>
+    <div class="diagram-container">
+        <div class="mermaid">
+            classDiagram
+            class Role {
+            +int RoleID
+            +string RoleName
+            }
+            class Department {
+            +int DeptID
+            +string DeptName
+            +string DeptCode
+            +bool IsActive
+            +int ManagerID
+            +DateTime CreatedAt
+            }
+            class User {
+            +int UserID
+            +string FullName
+            +string Email
+            +string Username
+            +string PasswordHash
+            +int RoleID
+            +int DeptID
+            +bool IsActive
+            }
+            class Project {
+            +int ProjectID
+            +string ProjectCode
+            +string ProjectName
+            +int DeptID
+            +string Priority
+            +string Status
+            +DateTime EndDate
+            }
+            class Task {
+            +int TaskID
+            +int ProjectID
+            +string TaskTitle
+            +string Priority
+            +string Status
+            +int AssignedTo
+            }
+            class TaskComment {
+            +int CommentID
+            +int TaskID
+            +int UserID
+            +string CommentText
+            }
+            class Attachment {
+            <<abstract>>
+                +int AttachmentID
+                +string FileName
+                +string FileType
+                }
+                class TaskAttachment {
+                +int TaskID
+                }
+                class ProjectAttachment {
+                +int ProjectID
+                }
+                class TaskDependency {
+                +int DependencyID
+                +int TaskID
+                +int DependsOnTaskID
+                }
+                class Notification {
+                +int NotifID
+                +int ReceiverID
+                +string Message
+                }
+
+                Attachment <|-- TaskAttachment Attachment <|-- ProjectAttachment Role "1" <-- "*" User : has
+                    Department "1" <-- "*" User : belongs to Department "1" <-- "1" User : managed by Department "1"
+                    <-- "*" Project : owns User "1" <-- "*" Project : creates User "1" <-- "*" Task : assigned to
+                    User "1" <-- "*" TaskComment : authors User "1" <-- "*" Attachment : uploads User "1" <-- "*"
+                    Notification : receives Project "1" *-- "*" Task : contains Project "1" *-- "*" ProjectAttachment :
+                    holds Task "1" *-- "*" TaskComment : has Task "1" *-- "*" TaskAttachment : has Task "1" <-- "*"
+                    TaskDependency : depends on </div>
+        </div>
+
+        <h2>2. Data Access Layer (DAL) Architecture</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                classDiagram
+                class UserDAL {
+                <<static>>
+                    +GetAllUsers() DataTable
+                    +GetUserByID(userID) DataRow
+                    +CreateUser() int
+                    }
+                    class ProjectDAL {
+                    <<static>>
+                        +GetAllProjects() DataTable
+                        +CreateProject() int
+                        +UpdateStatus() bool
+                        }
+                        class TaskDAL {
+                        <<static>>
+                            +GetTasksByProject() DataTable
+                            +CreateTask() int
+                            +GetOverdueTasks() DataTable
+                            }
+                            class DBHelper {
+                            <<static>>
+                                +ExecuteQuery() DataTable
+                                +ExecuteStoredProc() DataTable
+                                +ExecuteNonQuery() int
+                                +ExecuteScalar() object
+                                }
+                                class DepartmentDAL {
+                                <<static>>
+                                    +GetAllDepartments() DataTable
+                                    }
+
+                                    UserDAL ..> DBHelper : calls
+                                    ProjectDAL ..> DBHelper : calls
+                                    TaskDAL ..> DBHelper : calls
+                                    DepartmentDAL ..> DBHelper : calls
+            </div>
+        </div>
+
+</body>
+
+</html>

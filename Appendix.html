@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow – Appendix | Acropolis Institute of Research & Technology</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;font-size:10.5pt;background:#f5f6fa;color:#1a1a2e;}
+  .cover{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 60%,#0f3460 100%);color:#fff;text-align:center;padding:44px 40px 36px;border-bottom:4px solid #e94560;}
+  .cover h1{font-size:26pt;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;}
+  .cover .sub{font-size:13pt;color:#a8b2d8;margin-bottom:18px;}
+  .cover .meta{font-size:9.5pt;color:#ccd6f6;line-height:1.8;}
+  .cover .meta span{display:inline-block;margin:0 12px;}
+  .cover .badge{display:inline-block;background:#e94560;color:#fff;font-size:8.5pt;font-weight:600;padding:3px 12px;border-radius:20px;margin-top:10px;letter-spacing:1px;}
+  .toc{background:#fff;border-left:4px solid #0f3460;margin:28px auto;max-width:900px;padding:20px 28px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+  .toc h2{font-size:11.5pt;font-weight:700;color:#0f3460;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;}
+  .toc table{width:100%;border-collapse:collapse;font-size:10pt;}
+  .toc td{padding:5px 8px;color:#333;}
+  .toc td:first-child{font-weight:600;width:180px;color:#0f3460;}
+  .toc td:last-child{color:#555;}
+  .section{max-width:900px;margin:0 auto 32px;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+  .sec-header{background:#0f3460;color:#fff;padding:13px 24px;display:flex;align-items:center;gap:14px;}
+  .sec-header .label{background:#e94560;color:#fff;font-size:8pt;font-weight:700;padding:2px 10px;border-radius:3px;letter-spacing:0.5px;white-space:nowrap;}
+  .sec-header h2{font-size:13pt;font-weight:600;}
+  .sec-body{padding:22px 28px;}
+  h3.sub-h{font-size:10.5pt;font-weight:700;color:#0f3460;margin:18px 0 8px;border-bottom:1px solid #e8ecf5;padding-bottom:4px;}
+  h3.sub-h:first-child{margin-top:0;}
+  table.schema{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:16px;}
+  table.schema thead tr{background:#16213e;color:#fff;}
+  table.schema th{padding:7px 10px;text-align:left;font-weight:600;font-size:9pt;}
+  table.schema tbody tr:nth-child(even){background:#f0f3fb;}
+  table.schema tbody tr:hover{background:#e3eaf8;}
+  table.schema td{padding:6px 10px;border-bottom:1px solid #e8ecf5;vertical-align:top;}
+  table.schema td.pk{color:#e94560;font-weight:700;}
+  table.schema td.fk{color:#0f3460;font-weight:600;}
+  table.schema td.type{font-family:'Fira Code',monospace;font-size:8.5pt;color:#555;}
+  table.schema td.note{font-size:8.5pt;color:#777;font-style:italic;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .card{background:#f8f9fd;border:1px solid #dde3f5;border-radius:6px;padding:14px 16px;}
+  .card h4{font-size:9.5pt;font-weight:700;color:#0f3460;margin-bottom:8px;}
+  .card ul{list-style:none;padding:0;}
+  .card ul li{font-size:9pt;padding:3px 0;color:#444;border-bottom:1px dashed #e0e6f5;display:flex;align-items:flex-start;gap:6px;}
+  .card ul li:last-child{border:none;}
+  .card ul li::before{content:"›";color:#e94560;font-weight:700;flex-shrink:0;}
+  pre{background:#0d1117;color:#c9d1d9;font-family:'Fira Code',monospace;font-size:8.5pt;line-height:1.6;padding:16px 18px;border-radius:6px;overflow-x:auto;margin-bottom:12px;}
+  pre .kw{color:#ff7b72;}
+  pre .cm{color:#8b949e;font-style:italic;}
+  pre .str{color:#a5d6ff;}
+  pre .cls{color:#79c0ff;}
+  pre .fn{color:#d2a8ff;}
+  pre .num{color:#79c0ff;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .tag{background:#e3eaf8;color:#0f3460;font-size:8.5pt;font-weight:600;padding:3px 10px;border-radius:3px;}
+  .tag.red{background:#fde8ec;color:#c0392b;}
+  .tag.green{background:#e6f9f0;color:#1a7a4a;}
+  .tag.orange{background:#fff3e0;color:#b45309;}
+  .file-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:9.5pt;}
+  .file-row:last-child{border:none;}
+  .file-icon{width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9pt;font-weight:700;flex-shrink:0;}
+  .fi-cs{background:#512bd4;color:#fff;}
+  .fi-sql{background:#cc2927;color:#fff;}
+  .fi-asp{background:#0078d4;color:#fff;}
+  .fi-css{background:#264de4;color:#fff;}
+  .file-name{font-family:'Fira Code',monospace;font-weight:600;color:#1a1a2e;font-size:9pt;}
+  .file-desc{color:#666;font-size:8.5pt;margin-left:auto;}
+  .req-table{width:100%;border-collapse:collapse;font-size:9.5pt;}
+  .req-table th{background:#16213e;color:#fff;padding:8px 12px;text-align:left;font-weight:600;}
+  .req-table td{padding:7px 12px;border-bottom:1px solid #eee;vertical-align:top;}
+  .req-table tr:nth-child(even) td{background:#f8f9fd;}
+  .req-table td:first-child{font-weight:600;color:#0f3460;width:220px;}
+  .check{color:#1a7a4a;font-weight:700;}
+  footer{max-width:900px;margin:10px auto 30px;text-align:center;font-size:8.5pt;color:#888;}
+  @media print{
+    @page{size:A4;margin:18mm 15mm;}
+    body{background:#fff;}
+    .section{box-shadow:none;border:1px solid #ddd;break-inside:avoid;}
+    .sec-header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    table.schema thead tr{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>TaskFlow — Project Management System</h1>
+  <div class="sub">Appendix: Supporting Technical Documentation</div>
+  <div class="meta">
+    <span>Aman Shaikh &nbsp;|&nbsp; 0827CI221018</span>
+    <span>Fardeen Khan &nbsp;|&nbsp; 0827CI233D04</span><br>
+    <span>Dept. of CS &amp; IT &nbsp;|&nbsp; Acropolis Institute of Research &amp; Technology, Indore</span><br>
+    <span>Project Guide: Prof. Sweta Gupta &nbsp;|&nbsp; Coordinators: Dr. Vandana Kate, Prof. Chanchal Bansal</span>
+  </div>
+  <div class="badge">B.TECH MAJOR PROJECT &nbsp;|&nbsp; 2025–26</div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Appendix Contents</h2>
+  <table>
+    <tr><td>Appendix A</td><td>Complete Database Schema — All 11 Tables with Column Definitions</td></tr>
+    <tr><td>Appendix B</td><td>Key Source Code Snippets — DAL, Helpers, HTTP Handlers</td></tr>
+    <tr><td>Appendix C</td><td>Application Module &amp; File Reference</td></tr>
+    <tr><td>Appendix D</td><td>System Requirements &amp; Setup Instructions</td></tr>
+  </table>
+</div>
+
+<!-- APPENDIX A: DATABASE SCHEMA -->
+<div class="section">
+  <div class="sec-header">
+    <div class="label">APPENDIX A</div>
+    <h2>Complete Database Schema</h2>
+  </div>
+  <div class="sec-body">
+
+    <h3 class="sub-h">A.1 &nbsp; tblRoles</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">RoleID</td><td class="type">INT</td><td>PK, IDENTITY(1,1)</td><td>Unique role identifier</td></tr>
+        <tr><td>RoleName</td><td class="type">NVARCHAR(50)</td><td>NOT NULL</td><td>Unit Head | Manager | Employee</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">A.2 &nbsp; tblDepartments</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">DeptID</td><td class="type">INT</td><td>PK, IDENTITY</td><td>Department identifier</td></tr>
+        <tr><td>DeptName</td><td class="type">NVARCHAR(100)</td><td>NOT NULL</td><td>Full department name</td></tr>
+        <tr><td>DeptCode</td><td class="type">NVARCHAR(20)</td><td>NOT NULL, UNIQUE</td><td>Short code e.g. CIVIL, IT</td></tr>
+        <tr><td>Description</td><td class="type">NVARCHAR(500)</td><td>NULL</td><td>Department description</td></tr>
+        <tr><td>IsActive</td><td class="type">BIT</td><td>DEFAULT 1</td><td>Active/inactive flag</td></tr>
+        <tr><td class="fk">ManagerID</td><td class="type">INT</td><td>FK → tblUsers(UserID)</td><td>Department manager reference</td></tr>
+        <tr><td>CreatedAt</td><td class="type">DATETIME</td><td>DEFAULT GETDATE()</td><td>Record creation timestamp</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">A.3 &nbsp; tblUsers</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">UserID</td><td class="type">INT</td><td>PK, IDENTITY</td><td>Unique user identifier</td></tr>
+        <tr><td>FullName</td><td class="type">NVARCHAR(100)</td><td>NOT NULL</td><td>User's full name</td></tr>
+        <tr><td>Email</td><td class="type">NVARCHAR(150)</td><td>NOT NULL, UNIQUE</td><td>Email address (unique)</td></tr>
+        <tr><td>Username</td><td class="type">NVARCHAR(50)</td><td>NOT NULL, UNIQUE</td><td>Login username</td></tr>
+        <tr><td>PasswordHash</td><td class="type">NVARCHAR(256)</td><td>NOT NULL</td><td>SHA-256 hashed password</td></tr>
+        <tr><td class="fk">RoleID</td><td class="type">INT</td><td>FK → tblRoles(RoleID)</td><td>User role reference</td></tr>
+        <tr><td class="fk">DeptID</td><td class="type">INT</td><td>FK → tblDepartments, NULL</td><td>Department (NULL for Unit Head)</td></tr>
+        <tr><td>Phone</td><td class="type">NVARCHAR(20)</td><td>NULL</td><td>Contact number</td></tr>
+        <tr><td>IsActive</td><td class="type">BIT</td><td>DEFAULT 1</td><td>Account active flag</td></tr>
+        <tr><td>IsFirstLogin</td><td class="type">BIT</td><td>DEFAULT 1</td><td>Forces password change on first login</td></tr>
+        <tr><td>LastLoginAt</td><td class="type">DATETIME</td><td>NULL</td><td>Last successful login timestamp</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">A.4 &nbsp; tblProjects</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">ProjectID</td><td class="type">INT</td><td>PK, IDENTITY</td><td>Unique project identifier</td></tr>
+        <tr><td>ProjectName</td><td class="type">NVARCHAR(200)</td><td>NOT NULL</td><td>Project name</td></tr>
+        <tr><td>ProjectCode</td><td class="type">NVARCHAR(50)</td><td>NOT NULL, UNIQUE</td><td>Short code e.g. IT-001</td></tr>
+        <tr><td class="fk">DeptID</td><td class="type">INT</td><td>FK → tblDepartments</td><td>Owning department</td></tr>
+        <tr><td>Description</td><td class="type">NVARCHAR(MAX)</td><td>NULL</td><td>Full project description</td></tr>
+        <tr><td>StartDate / EndDate</td><td class="type">DATE</td><td>NOT NULL</td><td>Project timeline</td></tr>
+        <tr><td>Priority</td><td class="type">NVARCHAR(20)</td><td>DEFAULT 'Medium'</td><td>Low | Medium | High | Critical</td></tr>
+        <tr><td>Status</td><td class="type">NVARCHAR(20)</td><td>DEFAULT 'Planning'</td><td>Planning | Active | OnHold | Completed | Cancelled</td></tr>
+        <tr><td>Budget</td><td class="type">DECIMAL(18,2)</td><td>NULL</td><td>Approved project budget</td></tr>
+        <tr><td>CompletionPercent</td><td class="type">INT</td><td>DEFAULT 0</td><td>0–100% completion</td></tr>
+        <tr><td class="fk">CreatedBy</td><td class="type">INT</td><td>FK → tblUsers(UserID)</td><td>Creator reference</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">A.5 &nbsp; tblTasks</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">TaskID</td><td class="type">INT</td><td>PK, IDENTITY</td><td>Unique task identifier</td></tr>
+        <tr><td class="fk">ProjectID</td><td class="type">INT</td><td>FK → tblProjects</td><td>Parent project</td></tr>
+        <tr><td>TaskTitle</td><td class="type">NVARCHAR(200)</td><td>NOT NULL</td><td>Task name</td></tr>
+        <tr><td class="fk">AssignedTo</td><td class="type">INT</td><td>FK → tblUsers, NULL</td><td>Assigned employee</td></tr>
+        <tr><td class="fk">AssignedBy</td><td class="type">INT</td><td>FK → tblUsers</td><td>Manager who assigned</td></tr>
+        <tr><td>Priority</td><td class="type">NVARCHAR(20)</td><td>DEFAULT 'Medium'</td><td>Low | Medium | High | Critical</td></tr>
+        <tr><td>Status</td><td class="type">NVARCHAR(20)</td><td>DEFAULT 'ToDo'</td><td>ToDo | InProgress | UnderReview | Done</td></tr>
+        <tr><td>CompletionPercent</td><td class="type">INT</td><td>DEFAULT 0</td><td>Task progress percentage</td></tr>
+        <tr><td>EstimatedHours</td><td class="type">DECIMAL(8,2)</td><td>NULL</td><td>Planned effort in hours</td></tr>
+        <tr><td>ActualHours</td><td class="type">DECIMAL(8,2)</td><td>NULL</td><td>Actual hours logged</td></tr>
+        <tr><td>StartDate / DueDate</td><td class="type">DATE</td><td>NULL</td><td>Task timeline</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sub-h">A.6 &nbsp; tblTaskComments</h3>
+        <table class="schema">
+          <thead><tr><th>Column</th><th>Type</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pk">CommentID</td><td class="type">INT</td><td>PK</td></tr>
+            <tr><td class="fk">TaskID</td><td class="type">INT</td><td>FK → tblTasks (CASCADE)</td></tr>
+            <tr><td class="fk">UserID</td><td class="type">INT</td><td>FK → tblUsers</td></tr>
+            <tr><td>CommentText</td><td class="type">NVARCHAR(MAX)</td><td>NOT NULL</td></tr>
+            <tr><td>IsEdited</td><td class="type">BIT</td><td>DEFAULT 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="sub-h">A.7 &nbsp; tblNotifications</h3>
+        <table class="schema">
+          <thead><tr><th>Column</th><th>Type</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="pk">NotifID</td><td class="type">INT</td><td>PK</td></tr>
+            <tr><td class="fk">ReceiverID</td><td class="type">INT</td><td>FK → tblUsers</td></tr>
+            <tr><td class="fk">SenderID</td><td class="type">INT</td><td>FK → tblUsers, NULL</td></tr>
+            <tr><td>NotifType</td><td class="type">NVARCHAR(50)</td><td>TaskAssigned | Comment | Overdue</td></tr>
+            <tr><td>IsRead</td><td class="type">BIT</td><td>DEFAULT 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub-h">A.8 &nbsp; tblActivityLog</h3>
+    <table class="schema">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">LogID</td><td class="type">INT</td><td>PK, IDENTITY</td><td>Unique log entry ID</td></tr>
+        <tr><td class="fk">UserID</td><td class="type">INT</td><td>FK → tblUsers, NULL</td><td>Acting user (NULL for system)</td></tr>
+        <tr><td>ActionType</td><td class="type">NVARCHAR(50)</td><td>NOT NULL</td><td>Create | Update | Delete | Login | Logout</td></tr>
+        <tr><td>EntityType</td><td class="type">NVARCHAR(50)</td><td>NULL</td><td>Project | Task | User | Department</td></tr>
+        <tr><td>EntityID</td><td class="type">INT</td><td>NULL</td><td>ID of the affected record</td></tr>
+        <tr><td>Description</td><td class="type">NVARCHAR(MAX)</td><td>NULL</td><td>Human-readable action description</td></tr>
+        <tr><td>IPAddress</td><td class="type">NVARCHAR(50)</td><td>NULL</td><td>Client IP address</td></tr>
+        <tr><td>LoggedAt</td><td class="type">DATETIME</td><td>DEFAULT GETDATE()</td><td>Timestamp of action</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">A.9 &nbsp; Performance Indexes</h3>
+    <table class="schema">
+      <thead><tr><th>Index Name</th><th>Table</th><th>Column(s)</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>IX_Tasks_ProjectID</td><td>tblTasks</td><td>ProjectID</td><td>Fast task lookup per project</td></tr>
+        <tr><td>IX_Tasks_AssignedTo</td><td>tblTasks</td><td>AssignedTo</td><td>Employee's assigned tasks</td></tr>
+        <tr><td>IX_Tasks_Status</td><td>tblTasks</td><td>Status</td><td>Kanban board filtering</td></tr>
+        <tr><td>IX_Projects_DeptID</td><td>tblProjects</td><td>DeptID</td><td>Department project lists</td></tr>
+        <tr><td>IX_Projects_Status</td><td>tblProjects</td><td>Status</td><td>Dashboard status counts</td></tr>
+        <tr><td>IX_Notif_ReceiverID</td><td>tblNotifications</td><td>ReceiverID, IsRead</td><td>Unread notification polling</td></tr>
+        <tr><td>IX_Log_UserID</td><td>tblActivityLog</td><td>UserID</td><td>User activity lookup</td></tr>
+        <tr><td>IX_Log_EntityType</td><td>tblActivityLog</td><td>EntityType, EntityID</td><td>Entity-specific audit trail</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<!-- APPENDIX B: CODE SNIPPETS -->
+<div class="section">
+  <div class="sec-header">
+    <div class="label">APPENDIX B</div>
+    <h2>Key Source Code Snippets</h2>
+  </div>
+  <div class="sec-body">
+
+    <h3 class="sub-h">B.1 &nbsp; DBHelper.cs — Core Database Wrapper</h3>
+    <pre><span class="cm">// DBHelper.cs — Centralized ADO.NET utility (App_Code/DBHelper.cs)</span>
+<span class="kw">public static class</span> <span class="cls">DBHelper</span>
+{
+    <span class="kw">private static string</span> ConnStr =&gt;
+        ConfigurationManager.ConnectionStrings[<span class="str">"EntPMSConn"</span>].ConnectionString;
+
+    <span class="cm">// Execute a stored procedure and return DataTable</span>
+    <span class="kw">public static</span> DataTable <span class="fn">ExecuteStoredProc</span>(<span class="kw">string</span> procName, SqlParameter[] parms = <span class="kw">null</span>)
+    {
+        <span class="kw">using var</span> conn = <span class="kw">new</span> SqlConnection(ConnStr);
+        <span class="kw">using var</span> cmd  = <span class="kw">new</span> SqlCommand(procName, conn)
+            { CommandType = CommandType.StoredProcedure };
+        <span class="kw">if</span> (parms != <span class="kw">null</span>) cmd.Parameters.AddRange(parms);
+        <span class="kw">var</span> da = <span class="kw">new</span> SqlDataAdapter(cmd);
+        <span class="kw">var</span> dt = <span class="kw">new</span> DataTable();
+        conn.Open(); da.Fill(dt);
+        <span class="kw">return</span> dt;
+    }
+
+    <span class="cm">// Execute non-query (INSERT/UPDATE/DELETE) and return rows affected</span>
+    <span class="kw">public static int</span> <span class="fn">ExecuteNonQuery</span>(<span class="kw">string</span> sql, SqlParameter[] parms = <span class="kw">null</span>)
+    {
+        <span class="kw">using var</span> conn = <span class="kw">new</span> SqlConnection(ConnStr);
+        <span class="kw">using var</span> cmd  = <span class="kw">new</span> SqlCommand(sql, conn);
+        <span class="kw">if</span> (parms != <span class="kw">null</span>) cmd.Parameters.AddRange(parms);
+        conn.Open();
+        <span class="kw">return</span> cmd.ExecuteNonQuery();
+    }
+}</pre>
+
+    <h3 class="sub-h">B.2 &nbsp; SessionHelper.cs — RBAC Enforcement</h3>
+    <pre><span class="cm">// SessionHelper.cs — Session & Role-Based Access Control (App_Code/SessionHelper.cs)</span>
+<span class="kw">public static class</span> <span class="cls">SessionHelper</span>
+{
+    <span class="kw">public static int</span>    UserID   =&gt; (int)HttpContext.Current.Session[<span class="str">"UserID"</span>];
+    <span class="kw">public static string</span> Role     =&gt; HttpContext.Current.Session[<span class="str">"RoleName"</span>]?.ToString();
+    <span class="kw">public static int</span>    DeptID   =&gt; Convert.ToInt32(HttpContext.Current.Session[<span class="str">"DeptID"</span>]);
+    <span class="kw">public static string</span> FullName =&gt; HttpContext.Current.Session[<span class="str">"FullName"</span>]?.ToString();
+
+    <span class="cm">// Redirect to Unauthorized page if role doesn't match</span>
+    <span class="kw">public static void</span> <span class="fn">RequireRole</span>(<span class="kw">params string</span>[] allowedRoles)
+    {
+        <span class="kw">if</span> (HttpContext.Current.Session[<span class="str">"UserID"</span>] == <span class="kw">null</span>)
+            HttpContext.Current.Response.Redirect(<span class="str">"~/Login.aspx"</span>);
+        <span class="kw">if</span> (!allowedRoles.Contains(Role))
+            HttpContext.Current.Response.Redirect(<span class="str">"~/Unauthorized.aspx"</span>);
+    }
+}</pre>
+
+    <h3 class="sub-h">B.3 &nbsp; ActivityLogger.cs — Audit Trail</h3>
+    <pre><span class="cm">// ActivityLogger.cs — Records every system action (App_Code/ActivityLogger.cs)</span>
+<span class="kw">public static class</span> <span class="cls">ActivityLogger</span>
+{
+    <span class="kw">public static void</span> <span class="fn">Log</span>(<span class="kw">string</span> actionType, <span class="kw">string</span> entityType = <span class="kw">null</span>,
+                            <span class="kw">int</span>? entityID = <span class="kw">null</span>, <span class="kw">string</span> description = <span class="kw">null</span>)
+    {
+        <span class="kw">int</span>?   uid = <span class="kw">null</span>;
+        <span class="kw">string</span> ip  = HttpContext.Current.Request.UserHostAddress;
+        <span class="kw">try</span> { uid = SessionHelper.UserID; } <span class="kw">catch</span> { }
+
+        <span class="kw">const string</span> sql = <span class="str">@"INSERT INTO tblActivityLog
+            (UserID,ActionType,EntityType,EntityID,Description,IPAddress)
+            VALUES(@UID,@Act,@Ent,@EID,@Desc,@IP)"</span>;
+        DBHelper.ExecuteNonQuery(sql, <span class="kw">new</span>[] {
+            DBHelper.Param(<span class="str">"@UID"</span>,  (object)uid ?? DBNull.Value),
+            DBHelper.Param(<span class="str">"@Act"</span>,  actionType),
+            DBHelper.Param(<span class="str">"@Ent"</span>,  (object)entityType ?? DBNull.Value),
+            DBHelper.Param(<span class="str">"@EID"</span>,  (object)entityID   ?? DBNull.Value),
+            DBHelper.Param(<span class="str">"@Desc"</span>, (object)description ?? DBNull.Value),
+            DBHelper.Param(<span class="str">"@IP"</span>,   ip)
+        });
+    }
+}</pre>
+
+    <h3 class="sub-h">B.4 &nbsp; TaskStatusHandler.ashx — Kanban AJAX Handler</h3>
+    <pre><span class="cm">// TaskStatusHandler.ashx.cs — AJAX endpoint for Kanban drag-drop</span>
+<span class="kw">public class</span> <span class="cls">TaskStatusHandler</span> : IHttpHandler
+{
+    <span class="kw">public void</span> <span class="fn">ProcessRequest</span>(HttpContext ctx)
+    {
+        ctx.Response.ContentType = <span class="str">"application/json"</span>;
+        <span class="kw">try</span>
+        {
+            SessionHelper.<span class="fn">RequireRole</span>(<span class="str">"Manager"</span>, <span class="str">"Employee"</span>, <span class="str">"Unit Head"</span>);
+            <span class="kw">int</span>    taskID    = int.Parse(ctx.Request.Form[<span class="str">"taskId"</span>]);
+            <span class="kw">string</span> newStatus = ctx.Request.Form[<span class="str">"status"</span>];
+            TaskDAL.<span class="fn">UpdateStatus</span>(taskID, newStatus);
+            ActivityLogger.<span class="fn">Log</span>(<span class="str">"Update"</span>, <span class="str">"Task"</span>, taskID,
+                $<span class="str">"Status changed to {newStatus}"</span>);
+            ctx.Response.Write(<span class="str">"{\"success\":true}"</span>);
+        }
+        <span class="kw">catch</span> (Exception ex)
+        {
+            ctx.Response.Write($<span class="str">"{\"success\":false,\"error\":\"{ex.Message}\"}"</span>);
+        }
+    }
+    <span class="kw">public bool</span> IsReusable =&gt; <span class="kw">false</span>;
+}</pre>
+
+  </div>
+</div>
+
+<!-- APPENDIX C: MODULE REFERENCE -->
+<div class="section">
+  <div class="sec-header">
+    <div class="label">APPENDIX C</div>
+    <h2>Application Module &amp; File Reference</h2>
+  </div>
+  <div class="sec-body">
+
+    <h3 class="sub-h">C.1 &nbsp; App_Code — Utility &amp; Data Access Classes</h3>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">DBHelper.cs</div><div class="file-desc">ADO.NET wrapper — ExecuteStoredProc, ExecuteQuery, ExecuteNonQuery, ExecuteScalar</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">SessionHelper.cs</div><div class="file-desc">Session management, RBAC enforcement, role/dept/user properties</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">ActivityLogger.cs</div><div class="file-desc">Full audit trail — logs every action to tblActivityLog with IP &amp; timestamp</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">EmailHelper.cs</div><div class="file-desc">SMTP email dispatch — task assignment, status change, due-date reminders</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">NotificationHelper.cs</div><div class="file-desc">In-app notifications — insert to tblNotifications, mark read, count unread</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">FileHelper.cs</div><div class="file-desc">File upload validation, save to /Uploads/, delete, extension whitelist</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">UserDAL.cs</div><div class="file-desc">User CRUD, login/authentication, password hash, first-login check</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">ProjectDAL.cs</div><div class="file-desc">Project CRUD, Gantt data, attachments, status counts, overdue query</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">TaskDAL.cs</div><div class="file-desc">Task CRUD, status update, comments, attachments, Kanban queries</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">DepartmentDAL.cs</div><div class="file-desc">Department CRUD, manager assignment, active department list</div></div>
+    <div class="file-row"><div class="file-icon fi-cs">CS</div><div class="file-name">ReportDAL.cs</div><div class="file-desc">Analytics queries — status distribution, workload, overdue, CSV data</div></div>
+
+    <h3 class="sub-h">C.2 &nbsp; ASPX Pages by Role</h3>
+    <div class="grid3">
+      <div class="card">
+        <h4>🔴 Unit Head (Admin)</h4>
+        <ul>
+          <li>Admin/Dashboard.aspx — Enterprise overview</li>
+          <li>Admin/Users.aspx — User management</li>
+          <li>Admin/UserForm.aspx — Add/Edit user</li>
+          <li>Admin/Departments.aspx — Dept. management</li>
+          <li>Admin/EmailSettings.aspx — SMTP config</li>
+          <li>Admin/ActivityLog.aspx — Full audit log</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>🟡 Manager</h4>
+        <ul>
+          <li>Manager/Dashboard.aspx — Dept. dashboard</li>
+          <li>Projects/ProjectList.aspx — All projects</li>
+          <li>Projects/ProjectForm.aspx — Create/Edit</li>
+          <li>Projects/ProjectDetails.aspx — Gantt + files</li>
+          <li>Tasks/TaskForm.aspx — Assign tasks</li>
+          <li>Reports/Reports.aspx — Analytics + CSV</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>🟢 Employee</h4>
+        <ul>
+          <li>Employee/Dashboard.aspx — My tasks</li>
+          <li>Tasks/TaskBoard.aspx — Kanban board</li>
+          <li>Tasks/TaskList.aspx — Task table</li>
+          <li>Tasks/TaskDetails.aspx — Comments + files</li>
+          <li>ChangePassword.aspx — Password change</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">C.3 &nbsp; ASHX HTTP Handlers (AJAX Endpoints)</h3>
+    <table class="schema">
+      <thead><tr><th>Handler File</th><th>HTTP Method</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Handlers/TaskStatusHandler.ashx</td><td>POST</td><td>Kanban drag-drop — updates task status, logs audit entry</td></tr>
+        <tr><td>Handlers/NotifHandler.ashx</td><td>GET / POST</td><td>Returns unread notification count + latest 5 messages as JSON</td></tr>
+        <tr><td>Handlers/FileDownload.ashx</td><td>GET</td><td>Secure file download — validates session before serving file</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">C.4 &nbsp; Key Database Objects</h3>
+    <div class="tag-row">
+      <span class="tag">SP_CreateProject</span>
+      <span class="tag">SP_UpdateProject</span>
+      <span class="tag">SP_GetAllProjects</span>
+      <span class="tag">SP_GetProjectByID</span>
+      <span class="tag">SP_GetRecentProjects</span>
+      <span class="tag">SP_GetProjectStatusCounts</span>
+      <span class="tag">SP_GetTasksForGantt</span>
+      <span class="tag">SP_CreateTask</span>
+      <span class="tag">SP_UpdateTask</span>
+      <span class="tag">SP_GetTasksByProject</span>
+      <span class="tag">SP_GetTasksByUser</span>
+      <span class="tag">SP_LoginUser</span>
+      <span class="tag">SP_GetAllUsers</span>
+      <span class="tag">SP_GetOverdueItems</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- APPENDIX D: SYSTEM REQUIREMENTS -->
+<div class="section">
+  <div class="sec-header">
+    <div class="label">APPENDIX D</div>
+    <h2>System Requirements &amp; Setup Instructions</h2>
+  </div>
+  <div class="sec-body">
+
+    <h3 class="sub-h">D.1 &nbsp; Hardware &amp; Software Requirements</h3>
+    <table class="req-table">
+      <thead><tr><th>Component</th><th>Minimum Requirement</th><th>Recommended</th></tr></thead>
+      <tbody>
+        <tr><td>Operating System</td><td>Windows 8 / Server 2012</td><td>Windows 10/11 or Server 2019</td></tr>
+        <tr><td>Processor</td><td>Dual-core 2.0 GHz</td><td>Quad-core 3.0 GHz+</td></tr>
+        <tr><td>RAM</td><td>4 GB</td><td>8 GB or more</td></tr>
+        <tr><td>Disk Space</td><td>5 GB free</td><td>20 GB+ (for SQL data growth)</td></tr>
+        <tr><td>Development IDE</td><td>Visual Studio 2017</td><td>Visual Studio 2019/2022</td></tr>
+        <tr><td>Database Server</td><td>SQL Server 2012 Express</td><td>SQL Server 2017/2019 Developer</td></tr>
+        <tr><td>Database Tool</td><td>SSMS 2017</td><td>SSMS 2019/2020</td></tr>
+        <tr><td>.NET Framework</td><td>4.5</td><td>4.8 (recommended)</td></tr>
+        <tr><td>Web Server</td><td>IIS Express (built-in)</td><td>IIS 10 for production</td></tr>
+        <tr><td>Browser (Client)</td><td>Chrome 90+, Edge 90+</td><td>Chrome 120+ (for best print support)</td></tr>
+        <tr><td>Email (Optional)</td><td>Any SMTP server</td><td>Gmail App Password / Outlook SMTP</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">D.2 &nbsp; Step-by-Step Setup</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>📦 Step 1 — Database Setup</h4>
+        <ul>
+          <li>Open SQL Server Management Studio (SSMS)</li>
+          <li>Connect to your SQL Server instance</li>
+          <li>Open <code>Database/CreateDatabase.sql</code></li>
+          <li>Execute the script (F5)</li>
+          <li>Verify: <code>EnterpriseProjectMS</code> database appears</li>
+          <li>All 11 tables + 8 indexes + seed data created</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>⚙️ Step 2 — Configure Connection</h4>
+        <ul>
+          <li>Open <code>Web.config</code> in project root</li>
+          <li>Find <code>&lt;connectionStrings&gt;</code> section</li>
+          <li>Set <code>Server=YOUR_SERVER_NAME</code></li>
+          <li>e.g., <code>Server=.\SQLEXPRESS</code></li>
+          <li>Save the file</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>🚀 Step 3 — Run Application</h4>
+        <ul>
+          <li>Open Visual Studio 2017</li>
+          <li>File → Open → Website</li>
+          <li>Select the <code>EnterpriseProjectMS/</code> folder</li>
+          <li>Press <strong>F5</strong> to build and run</li>
+          <li>Browser opens at <code>localhost:PORT/Login.aspx</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>📧 Step 4 — Email Setup (Optional)</h4>
+        <ul>
+          <li>Login as Unit Head</li>
+          <li>Navigate to Admin → Email Settings</li>
+          <li>Enter SMTP server: <code>smtp.gmail.com</code></li>
+          <li>Port: <code>587</code>, SSL: <strong>ON</strong></li>
+          <li>Use Gmail App Password (requires 2FA)</li>
+          <li>Click <strong>Send Test Email</strong> to verify</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">D.3 &nbsp; Default Login Credentials</h3>
+    <table class="req-table">
+      <thead><tr><th>Role</th><th>Username</th><th>Password</th><th>Access Scope</th></tr></thead>
+      <tbody>
+        <tr><td>Unit Head</td><td><code>unithead</code></td><td><code>Admin@123</code></td><td>Full system — all departments</td></tr>
+        <tr><td>Civil Manager</td><td><code>mgr_civil</code></td><td><code>Admin@123</code></td><td>Civil Dept. projects &amp; tasks</td></tr>
+        <tr><td>Mech. Manager</td><td><code>mgr_mech</code></td><td><code>Admin@123</code></td><td>Mechanical Dept. projects &amp; tasks</td></tr>
+        <tr><td>IT Manager</td><td><code>mgr_it</code></td><td><code>Admin@123</code></td><td>IT Dept. projects &amp; tasks</td></tr>
+        <tr><td>Civil Employee</td><td><code>alice_civil</code></td><td><code>Admin@123</code></td><td>Own tasks only</td></tr>
+        <tr><td>IT Employee</td><td><code>ivan_it</code></td><td><code>Admin@123</code></td><td>Own tasks only</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.5pt;color:#888;margin-top:8px;">⚠️ All accounts are set to <code>IsFirstLogin = 0</code> in seed data. In production, set <code>IsFirstLogin = 1</code> to force password change on first use.</p>
+
+  </div>
+</div>
+
+<footer>
+  TaskFlow — Enterprise Project Management System &nbsp;|&nbsp; B.Tech Major Project 2025–26<br>
+  Dept. of Computer Science &amp; IT, Acropolis Institute of Research &amp; Technology, Indore, India<br>
+  Authors: Aman Shaikh (0827CI221018), Fardeen Khan (0827CI233D04) &nbsp;|&nbsp; Guide: Prof. Sweta Gupta
+</footer>
+
+</body>
+</html>

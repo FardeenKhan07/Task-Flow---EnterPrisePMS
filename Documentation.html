@@ -1,0 +1,2532 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectSphere - B.Tech Major Project Documentation</title>
+  <!-- Include Mermaid.js for rendering class diagrams -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/9.4.3/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    });
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      color: #000;
+      background: #fff;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 25mm 25mm 20mm 30mm;
+      page-break-after: always;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    h1 {
+      font-size: 22pt;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 16pt;
+      font-weight: bold;
+      margin: 18pt 0 10pt 0;
+    }
+
+    h3 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 14pt 0 8pt 0;
+    }
+
+    h4 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin: 10pt 0 6pt 0;
+    }
+
+    p {
+      text-align: justify;
+      line-height: 1.8;
+      margin-bottom: 10pt;
+    }
+
+    ul,
+    ol {
+      margin-left: 20pt;
+      line-height: 1.8;
+      margin-bottom: 10pt;
+    }
+
+    li {
+      margin-bottom: 4pt;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+
+    .underline {
+      text-decoration: underline;
+    }
+
+    .chapter-title {
+      font-size: 18pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20pt;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10pt;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14pt 0;
+      font-size: 11pt;
+    }
+
+    th {
+      background: #000;
+      color: #fff;
+      padding: 8pt;
+      border: 1px solid #000;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    td {
+      padding: 7pt 8pt;
+      border: 1px solid #000;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f5f5f5;
+    }
+
+    .toc-entry {
+      display: flex;
+      justify-content: space-between;
+      padding: 3pt 0;
+      border-bottom: 1px dotted #999;
+    }
+
+    .toc-entry.toc-chapter {
+      font-weight: bold;
+      margin-top: 8pt;
+    }
+
+    .toc-entry.toc-sub {
+      padding-left: 20pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 16pt auto;
+      border: 1px solid #ccc;
+    }
+
+    .fig-caption {
+      text-align: center;
+      font-style: italic;
+      font-size: 10pt;
+      margin-top: 4pt;
+      margin-bottom: 12pt;
+    }
+
+    .declaration-body {
+      line-height: 2;
+    }
+
+    .sig-block {
+      margin-top: 40pt;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sig-item {
+      text-align: center;
+      width: 45%;
+    }
+
+    .sig-line {
+      border-top: 1px solid #000;
+      padding-top: 4pt;
+      margin-top: 30pt;
+    }
+
+    .cover-logo {
+      text-align: center;
+      margin-bottom: 10pt;
+      font-size: 28pt;
+      font-weight: bold;
+      color: #1a1a5e;
+      border: 3px double #1a1a5e;
+      display: inline-block;
+      padding: 10pt 30pt;
+      border-radius: 4pt;
+    }
+
+    .cover-institute {
+      font-size: 14pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 8pt 0;
+    }
+
+    .cover-univ {
+      font-size: 12pt;
+      text-align: center;
+      margin: 4pt 0;
+    }
+
+    .cover-divider {
+      border: none;
+      border-top: 2px solid #000;
+      margin: 12pt 0;
+    }
+
+    .cover-project-title {
+      font-size: 20pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 16pt 0 8pt 0;
+      text-transform: uppercase;
+      letter-spacing: 1pt;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      text-align: center;
+      color: #333;
+      margin-bottom: 16pt;
+    }
+
+    .cover-label {
+      font-size: 11pt;
+      text-align: center;
+      margin: 4pt 0;
+    }
+
+    .cover-student-box {
+      border: 2px solid #000;
+      padding: 12pt 20pt;
+      margin: 16pt auto;
+      width: 80%;
+    }
+
+    .cover-student-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4pt 0;
+      font-size: 11pt;
+    }
+
+    .abstract-keywords {
+      margin-top: 12pt;
+    }
+
+    @media print {
+      .page {
+        margin: 0;
+        padding: 25mm 25mm 20mm 30mm;
+      }
+
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════ COVER PAGE ═══════════════════════════════════════════ -->
+  <div class="page center">
+    <div style="margin-bottom:16pt;">
+      <div class="cover-logo">&#9679; ProjectSphere</div>
+    </div>
+    <div class="cover-institute">ACROPOLIS INSTITUTE OF TECHNOLOGY AND RESEARCH, INDORE</div>
+    <div class="cover-univ">(Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal)</div>
+    <div class="cover-univ">Department of Computer Science &amp; Information Technology</div>
+    <hr class="cover-divider" />
+    <p style="text-align:center; font-size:12pt;">A Major Project Report Submitted in Partial Fulfillment of the
+      Requirements for the Award of the Degree of</p>
+    <h2 style="text-align:center; font-size:16pt; margin:8pt 0;">BACHELOR OF TECHNOLOGY</h2>
+    <p style="text-align:center; font-size:12pt; margin-bottom:8pt;">in</p>
+    <h2 style="text-align:center; font-size:15pt; margin:0 0 16pt 0;">Computer Science &amp; Information Technology</h2>
+    <div class="cover-project-title">ProjectSphere</div>
+    <div class="cover-subtitle">Enterprise Project Management System</div>
+    <hr class="cover-divider" />
+    <div class="cover-student-box">
+      <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:10pt;">Submitted By</div>
+      <div class="cover-student-row"><span>Fardeen Khan</span><span>0827CI233D04</span></div>
+      <div class="cover-student-row"><span>Aman Shaikh</span><span>0827CI221018</span></div>
+      <div style="margin-top:14pt; text-align:center; font-size:11pt;">
+        <div><strong>Under the Guidance of</strong></div>
+        <div>Prof. Chanchal Bansal</div>
+        <div>Department of CS &amp; IT</div>
+      </div>
+    </div>
+    <div class="cover-label">Session: January – June 2026 &nbsp;|&nbsp; Batch: 2022–2026</div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ DECLARATION ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">DECLARATION</div>
+    <div class="declaration-body">
+      <p>We hereby declare that the Major Project entitled <strong>"ProjectSphere – Enterprise Project Management
+          System"</strong> submitted to <strong>Acropolis Institute of Technology and Research, Indore</strong>,
+        affiliated to <strong>Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal</strong>, in partial fulfillment of the
+        requirements for the award of the degree of <strong>Bachelor of Technology in Computer Science &amp; Information
+          Technology</strong>, is a record of original work done by us under the supervision of <strong>Prof. Chanchal
+          Bansal</strong>, Department of CS &amp; IT.</p>
+      <p>We further declare that the work reported in this project has not been submitted, either in part or in full,
+        for the award of any other degree or diploma in this institute or any other institute or university.</p>
+      <p>The information and data given in this report are authentic to the best of our knowledge.</p>
+      <p>This project report has been prepared using genuine &amp; original research and we declare that it is free from
+        plagiarism.</p>
+    </div>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line">Fardeen Khan<br />0827CI233D04</div>
+      </div>
+      <div class="sig-item">
+        <div class="sig-line">Aman Shaikh<br />0827CI221018</div>
+      </div>
+    </div>
+    <p style="margin-top:30pt;"><strong>Place:</strong> Indore<br /><strong>Date:</strong> June 2026</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ CERTIFICATE ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">CERTIFICATE</div>
+    <p>This is to certify that the Major Project entitled <strong>"ProjectSphere – Enterprise Project Management
+        System"</strong> submitted by <strong>Fardeen Khan (0827CI233D04)</strong> and <strong>Aman Shaikh
+        (0827CI221018)</strong> to Acropolis Institute of Technology and Research, Indore, affiliated to Rajiv Gandhi
+      Proudyogiki Vishwavidyalaya, Bhopal, is a record of bonafide work carried out under our supervision and guidance.
+    </p>
+    <p>This project has been carried out in partial fulfillment of the requirements for the award of the degree of
+      <strong>Bachelor of Technology in Computer Science &amp; Information Technology</strong> during the session
+      January – June 2026.</p>
+    <p>To the best of our knowledge, the matter embodied in this project report has not been submitted to any other
+      university or institute for the award of any degree or diploma.</p>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line"><strong>Prof. Chanchal Bansal</strong><br />Project Guide<br />Dept. of CS &amp; IT, AITR
+          Indore</div>
+      </div>
+      <div class="sig-item">
+        <div class="sig-line"><strong>Prof. Chanchal Bansal</strong><br />Head of Department<br />Dept. of CS &amp; IT,
+          AITR Indore</div>
+      </div>
+    </div>
+    <div style="margin-top:30pt; text-align:center;">
+      <p><strong>Ms. Vandana Kato</strong><br />Project Coordinator<br />Dept. of CS &amp; IT, AITR Indore</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ UNDERTAKING ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">STUDENT UNDERTAKING</div>
+    <p>We, <strong>Fardeen Khan (0827CI233D04)</strong> and <strong>Aman Shaikh (0827CI221018)</strong>, students of
+      B.Tech (CS &amp; IT), Acropolis Institute of Technology and Research, Indore, hereby undertake and affirm that:
+    </p>
+    <ol>
+      <li>The project work titled <strong>"ProjectSphere – Enterprise Project Management System"</strong> is our
+        original work and has been carried out by us under the supervision of <strong>Prof. Chanchal Bansal</strong>.
+      </li>
+      <li>We have not copied any part of this project from any other source without proper citation and acknowledgement.
+      </li>
+      <li>We understand the implications of academic dishonesty and declare this work to be free from any form of
+        plagiarism.</li>
+      <li>All resources, frameworks, libraries and tools used are duly acknowledged in the report.</li>
+      <li>We take full responsibility for the originality and accuracy of the work submitted.</li>
+    </ol>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line">Fardeen Khan<br />0827CI233D04</div>
+      </div>
+      <div class="sig-item">
+        <div class="sig-line">Aman Shaikh<br />0827CI221018</div>
+      </div>
+    </div>
+    <p style="margin-top:30pt;"><strong>Place:</strong> Indore<br /><strong>Date:</strong> June 2026</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ ACKNOWLEDGEMENT ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">ACKNOWLEDGEMENT</div>
+    <p>We consider it our privilege to express our deepest gratitude to all those who have contributed to the successful
+      completion of this major project.</p>
+    <p>First and foremost, we express our heartfelt thanks to our project guide, <strong>Prof. Chanchal Bansal</strong>,
+      Department of Computer Science &amp; Information Technology, Acropolis Institute of Technology and Research,
+      Indore, for her invaluable guidance, continuous encouragement, and constructive suggestions throughout the course
+      of this project. Her expertise and insights have been a constant source of inspiration.</p>
+    <p>We are deeply grateful to our Project Coordinator, <strong>Ms. Vandana Kato</strong>, for her support, timely
+      feedback, and assistance in the smooth coordination of the project activities.</p>
+    <p>We extend our sincere gratitude to the <strong>Head of Department, Prof. Chanchal Bansal</strong>, and all the
+      faculty members of the Department of CS &amp; IT for providing us with the necessary facilities, knowledge, and
+      encouragement to complete this project.</p>
+    <p>We would also like to thank the entire team at <strong>Acropolis Institute of Technology and Research</strong>
+      for providing an academic environment that fosters innovation and creativity.</p>
+    <p>Last but not least, we are profoundly thankful to our parents and friends for their unwavering moral support and
+      encouragement throughout the duration of this project.</p>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line">Fardeen Khan</div>
+      </div>
+      <div class="sig-item">
+        <div class="sig-line">Aman Shaikh</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ ABSTRACT ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">ABSTRACT</div>
+    <p>In the modern industrial landscape, effective project management across multiple departments is critical to
+      organisational success. Traditional methods such as manual tracking, spreadsheets, and disconnected communication
+      tools fail to provide the transparency, accountability, and real-time visibility required by large-scale
+      enterprises.</p>
+    <p>We present <strong>ProjectSphere</strong> — a comprehensive, web-based Enterprise Project Management System
+      developed using <strong>ASP.NET Web Forms (C#)</strong> and <strong>Microsoft SQL Server</strong>. The system is
+      designed to manage the complete lifecycle of projects and tasks across multiple departments including Civil
+      Engineering, Mechanical Engineering, Electrical Engineering, Safety &amp; Environment, and Information Technology.
+    </p>
+    <p>The system implements a strict <strong>three-tier Role-Based Access Control (RBAC)</strong> architecture
+      comprising three user roles: <strong>Unit Head</strong> (organisation-wide admin), <strong>Department
+        Manager</strong>, and <strong>Employee</strong>. Each role provides a tailored, purpose-built dashboard with
+      relevant data and permissions.</p>
+    <p>Key features of ProjectSphere include an <strong>interactive Kanban board</strong> with drag-and-drop task
+      management, <strong>Gantt chart</strong> project timelines, real-time <strong>Chart.js dashboards</strong>, a
+      <strong>file attachment system</strong> for projects and tasks, an <strong>in-app notification system</strong>, a
+      comprehensive <strong>audit activity log</strong>, <strong>CSV report export</strong>, and <strong>SMTP email
+        integration</strong>. The system also enforces SHA-256 password hashing, session-based authentication, and
+      parameterised SQL queries to prevent injection attacks.</p>
+    <p>The application follows a clean <strong>3-Tier Architecture</strong> (Presentation, Business Logic, and Data
+      Access layers) and adheres to the <strong>Data Access Layer (DAL)</strong> pattern using dedicated C# classes for
+      each module. The database is built on a normalised relational schema consisting of 11 tables with enforced foreign
+      key constraints and performance-optimised indexes.</p>
+    <p>ProjectSphere demonstrates the successful application of full-stack web development skills in building an
+      enterprise-grade, production-ready application, directly addressing the shortcomings of fragmented, manual project
+      tracking methods used in multi-department industrial organisations.</p>
+    <div class="abstract-keywords">
+      <p><strong>Keywords:</strong> Project Management, ASP.NET Web Forms, C#, SQL Server, Role-Based Access Control,
+        Kanban Board, Gantt Chart, AJAX, Three-Tier Architecture, Enterprise System</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ TABLE OF CONTENTS ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">TABLE OF CONTENTS</div>
+    <div class="toc-entry toc-chapter"><span>Declaration</span><span>ii</span></div>
+    <div class="toc-entry toc-chapter"><span>Certificate</span><span>iii</span></div>
+    <div class="toc-entry toc-chapter"><span>Student Undertaking</span><span>iv</span></div>
+    <div class="toc-entry toc-chapter"><span>Acknowledgement</span><span>v</span></div>
+    <div class="toc-entry toc-chapter"><span>Abstract</span><span>vi</span></div>
+    <div class="toc-entry toc-chapter"><span>List of Figures</span><span>ix</span></div>
+    <div class="toc-entry toc-chapter"><span>List of Tables</span><span>x</span></div>
+    <div class="toc-entry toc-chapter"><span>List of Abbreviations</span><span>xi</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 1: Introduction</span><span>1</span></div>
+    <div class="toc-entry toc-sub"><span>1.1 Overview</span><span>1</span></div>
+    <div class="toc-entry toc-sub"><span>1.2 Existing System</span><span>2</span></div>
+    <div class="toc-entry toc-sub"><span>1.3 Problem Statement</span><span>3</span></div>
+    <div class="toc-entry toc-sub"><span>1.4 Proposed System</span><span>3</span></div>
+    <div class="toc-entry toc-sub"><span>1.5 Need and Scope</span><span>4</span></div>
+    <div class="toc-entry toc-sub"><span>1.6 Report Organisation</span><span>5</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 2: Literature Survey</span><span>6</span></div>
+    <div class="toc-entry toc-sub"><span>2.1 Study</span><span>6</span></div>
+    <div class="toc-entry toc-sub"><span>2.2 Problem Methodology</span><span>7</span></div>
+    <div class="toc-entry toc-sub"><span>2.3 Software Engineering Paradigm</span><span>8</span></div>
+    <div class="toc-entry toc-sub"><span>2.4 Software Development Life Cycle</span><span>9</span></div>
+    <div class="toc-entry toc-sub"><span>2.5 Technology Methodology</span><span>10</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 3: Analysis</span><span>12</span></div>
+    <div class="toc-entry toc-sub"><span>3.1 Identification of System Requirements</span><span>12</span></div>
+    <div class="toc-entry toc-sub"><span>3.2 Functional Requirements</span><span>12</span></div>
+    <div class="toc-entry toc-sub"><span>3.3 Non-Functional Requirements</span><span>13</span></div>
+    <div class="toc-entry toc-sub"><span>3.4 Feasibility Study</span><span>14</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 4: Project Planning</span><span>16</span></div>
+    <div class="toc-entry toc-sub"><span>4.1 Project Scheduling</span><span>16</span></div>
+    <div class="toc-entry toc-sub"><span>4.2 Task Distribution</span><span>17</span></div>
+    <div class="toc-entry toc-sub"><span>4.3 Resource Allocation</span><span>17</span></div>
+    <div class="toc-entry toc-sub"><span>4.4 Risk Management</span><span>18</span></div>
+    <div class="toc-entry toc-sub"><span>4.5 Milestones and Deliverables</span><span>19</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 5: Design</span><span>20</span></div>
+    <div class="toc-entry toc-sub"><span>5.1 Introduction to UML</span><span>20</span></div>
+    <div class="toc-entry toc-sub"><span>5.2 UML Diagrams</span><span>21</span></div>
+    <div class="toc-entry toc-sub"><span>5.3 Database Design</span><span>26</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 6: File Structure</span><span>30</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 7: Testing</span><span>34</span></div>
+    <div class="toc-entry toc-chapter"><span>Chapter 8: Conclusion</span><span>40</span></div>
+    <div class="toc-entry toc-sub"><span>8.1 Conclusion</span><span>40</span></div>
+    <div class="toc-entry toc-sub"><span>8.2 Future Work</span><span>41</span></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ LIST OF FIGURES ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">LIST OF FIGURES</div>
+    <table>
+      <tr>
+        <th>Figure No.</th>
+        <th>Figure Title</th>
+        <th>Page</th>
+      </tr>
+      <tr>
+        <td>Figure 5.1</td>
+        <td>Use Case Diagram – ProjectSphere</td>
+        <td>21</td>
+      </tr>
+      <tr>
+        <td>Figure 5.2</td>
+        <td>Sequence Diagram – Task Assignment Flow</td>
+        <td>23</td>
+      </tr>
+      <tr>
+        <td>Figure 5.3</td>
+        <td>Activity Diagram – Login and Role Navigation</td>
+        <td>24</td>
+      </tr>
+      <tr>
+        <td>Figure 5.4</td>
+        <td>Entity Relationship (ER) Diagram – Database Schema</td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>Figure 2.1</td>
+        <td>Waterfall Model – SDLC</td>
+        <td>9</td>
+      </tr>
+      <tr>
+        <td>Figure 4.1</td>
+        <td>Project Gantt Schedule</td>
+        <td>16</td>
+      </tr>
+    </table>
+
+    <div class="chapter-title" style="margin-top:30pt;">LIST OF TABLES</div>
+    <table>
+      <tr>
+        <th>Table No.</th>
+        <th>Table Title</th>
+        <th>Page</th>
+      </tr>
+      <tr>
+        <td>Table 3.1</td>
+        <td>Functional Requirements</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>Table 3.2</td>
+        <td>Non-Functional Requirements</td>
+        <td>13</td>
+      </tr>
+      <tr>
+        <td>Table 2.1</td>
+        <td>Hardware Requirements</td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <td>Table 2.2</td>
+        <td>Software Requirements</td>
+        <td>11</td>
+      </tr>
+      <tr>
+        <td>Table 5.1</td>
+        <td>tblUsers – Column Definitions</td>
+        <td>26</td>
+      </tr>
+      <tr>
+        <td>Table 5.2</td>
+        <td>tblProjects – Column Definitions</td>
+        <td>27</td>
+      </tr>
+      <tr>
+        <td>Table 5.3</td>
+        <td>tblTasks – Column Definitions</td>
+        <td>28</td>
+      </tr>
+      <tr>
+        <td>Table 7.1</td>
+        <td>Test Cases – ProjectSphere</td>
+        <td>34</td>
+      </tr>
+      <tr>
+        <td>Table 4.1</td>
+        <td>Risk Management Matrix</td>
+        <td>18</td>
+      </tr>
+      <tr>
+        <td>Table 4.2</td>
+        <td>Milestones and Deliverables</td>
+        <td>19</td>
+      </tr>
+    </table>
+
+    <div class="chapter-title" style="margin-top:30pt;">LIST OF ABBREVIATIONS</div>
+    <table>
+      <tr>
+        <th>Abbreviation</th>
+        <th>Full Form</th>
+      </tr>
+      <tr>
+        <td>EPMS</td>
+        <td>Enterprise Project Management System</td>
+      </tr>
+      <tr>
+        <td>RBAC</td>
+        <td>Role-Based Access Control</td>
+      </tr>
+      <tr>
+        <td>SDLC</td>
+        <td>Software Development Life Cycle</td>
+      </tr>
+      <tr>
+        <td>UML</td>
+        <td>Unified Modelling Language</td>
+      </tr>
+      <tr>
+        <td>ER</td>
+        <td>Entity Relationship</td>
+      </tr>
+      <tr>
+        <td>DAL</td>
+        <td>Data Access Layer</td>
+      </tr>
+      <tr>
+        <td>BLL</td>
+        <td>Business Logic Layer</td>
+      </tr>
+      <tr>
+        <td>UI</td>
+        <td>User Interface</td>
+      </tr>
+      <tr>
+        <td>AJAX</td>
+        <td>Asynchronous JavaScript and XML</td>
+      </tr>
+      <tr>
+        <td>SMTP</td>
+        <td>Simple Mail Transfer Protocol</td>
+      </tr>
+      <tr>
+        <td>SQL</td>
+        <td>Structured Query Language</td>
+      </tr>
+      <tr>
+        <td>CSS</td>
+        <td>Cascading Style Sheets</td>
+      </tr>
+      <tr>
+        <td>HTML</td>
+        <td>HyperText Markup Language</td>
+      </tr>
+      <tr>
+        <td>ADO.NET</td>
+        <td>ActiveX Data Objects for .NET</td>
+      </tr>
+      <tr>
+        <td>SSMS</td>
+        <td>SQL Server Management Studio</td>
+      </tr>
+      <tr>
+        <td>SHA</td>
+        <td>Secure Hash Algorithm</td>
+      </tr>
+      <tr>
+        <td>ASHX</td>
+        <td>ASP.NET HTTP Handler File</td>
+      </tr>
+      <tr>
+        <td>CSV</td>
+        <td>Comma-Separated Values</td>
+      </tr>
+      <tr>
+        <td>RGPV</td>
+        <td>Rajiv Gandhi Proudyogiki Vishwavidyalaya</td>
+      </tr>
+      <tr>
+        <td>AITR</td>
+        <td>Acropolis Institute of Technology and Research</td>
+      </tr>
+    </table>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ CHAPTER 1 ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">Chapter 1: Introduction</div>
+    <h2>1.1 Overview</h2>
+    <p>In today's fast-paced industrial and corporate environments, the ability to efficiently manage projects, assign
+      responsibilities, and track progress across departments is a fundamental requirement for organisational growth.
+      Enterprises operating across multiple domains — such as Civil, Mechanical, Electrical, Safety, and Information
+      Technology — face the challenge of coordinating dozens of concurrent projects involving hundreds of tasks and team
+      members.</p>
+    <p><strong>ProjectSphere</strong> is a full-scale, web-based Enterprise Project Management System (EPMS) built to
+      address these challenges. Inspired by industry-leading platforms such as Jira, Trello, and Microsoft Azure DevOps,
+      ProjectSphere provides a centralised, role-driven platform where the entire project and task lifecycle can be
+      planned, executed, monitored, and reported upon — all in one place.</p>
+    <p>The system is designed for industrial enterprises with a hierarchical management structure, providing each user
+      role with a purpose-built interface showing only the data and controls relevant to their responsibilities. The
+      system eliminates data silos, reduces communication overhead, and provides management with real-time visibility
+      into project health across all departments.</p>
+
+    <h2>1.2 Existing System</h2>
+    <p>The traditional methods used in most mid-to-large industrial organisations for project tracking suffer from
+      several critical limitations:</p>
+    <ul>
+      <li><strong>Spreadsheet-based tracking:</strong> Microsoft Excel sheets are commonly used to track project
+        progress. These are disconnected from real-time updates, prone to version conflicts, and offer no access
+        control.</li>
+      <li><strong>Email-based coordination:</strong> Task assignments and status updates are communicated through email
+        chains, making it nearly impossible to trace the history of decisions or see the current state of any task.</li>
+      <li><strong>Physical registers and whiteboards:</strong> Many departments still use physical boards and paper logs
+        for daily task tracking, which cannot be shared across locations or accessed remotely.</li>
+      <li><strong>Disconnected tools:</strong> Different departments may use different software, creating data silos
+        that prevent a unified organisational view.</li>
+      <li><strong>No audit trail:</strong> There is no systematic record of who made what changes, when, and why —
+        making accountability difficult.</li>
+    </ul>
+
+    <h2>1.3 Problem Statement</h2>
+    <p>The absence of a unified, digital project management system in multi-department industrial organisations leads
+      to:</p>
+    <ul>
+      <li>Lack of real-time visibility into project status and task progress.</li>
+      <li>Inefficient resource allocation due to poor workload visibility.</li>
+      <li>Missed deadlines due to the absence of automated notifications and reminders.</li>
+      <li>Inability to track actual hours spent versus estimated hours per task.</li>
+      <li>No structured file management for project-related documents.</li>
+      <li>Difficulty generating timely reports for management decision-making.</li>
+      <li>No centralised audit trail for accountability and compliance purposes.</li>
+    </ul>
+
+    <h2>1.4 Proposed System</h2>
+    <p><strong>ProjectSphere</strong> proposes a centralised, web-based solution that addresses all the shortcomings of
+      existing systems. The proposed system provides:</p>
+    <ul>
+      <li>A <strong>unified dashboard</strong> for each role, providing real-time project and task metrics.</li>
+      <li>A <strong>Kanban board</strong> with drag-and-drop functionality for intuitive task status management.</li>
+      <li>A <strong>Gantt chart</strong> view for visual project timeline tracking.</li>
+      <li>An automated <strong>notification system</strong> (in-app and email) to alert users of assignments, updates,
+        and approaching deadlines.</li>
+      <li>A <strong>file attachment system</strong> for secure document storage against projects and tasks.</li>
+      <li>An <strong>audit activity log</strong> recording every system action with user, timestamp, and IP address.
+      </li>
+      <li>A <strong>4-tab analytics and reporting</strong> module with CSV data export capability.</li>
+      <li>Strict <strong>Role-Based Access Control</strong> ensuring users can only access data relevant to their role.
+      </li>
+    </ul>
+
+    <h2>1.5 Need and Scope</h2>
+    <p>The need for ProjectSphere arises from the growing complexity of project management in multi-department
+      organisations. The scope of the system includes:</p>
+    <ul>
+      <li>Managing an unlimited number of departments, projects, and tasks.</li>
+      <li>Supporting a three-tier role hierarchy: Unit Head, Manager, Employee.</li>
+      <li>Providing department-specific dashboards with Chart.js data visualisation.</li>
+      <li>Allowing managers to create projects, assign tasks, set priorities, and track budgets.</li>
+      <li>Enabling employees to collaborate via comments and upload project-related documents.</li>
+      <li>Generating reports exportable in CSV format for offline analysis.</li>
+    </ul>
+    <p>The system is scoped for deployment on an internal corporate intranet using IIS (Internet Information Services)
+      and Microsoft SQL Server, making it suitable for on-premise enterprise deployments.</p>
+
+    <h2>1.6 Report Organisation</h2>
+    <p>This report is organised into eight chapters as follows:</p>
+    <ul>
+      <li><strong>Chapter 1</strong> introduces the project, existing systems, problem statement, and scope.</li>
+      <li><strong>Chapter 2</strong> presents the literature survey, technology study, and SDLC methodology.</li>
+      <li><strong>Chapter 3</strong> covers the system analysis including functional and non-functional requirements and
+        feasibility study.</li>
+      <li><strong>Chapter 4</strong> details the project planning including scheduling, task distribution, resource
+        allocation, and risk management.</li>
+      <li><strong>Chapter 5</strong> presents the system design including all UML diagrams and the complete database
+        schema.</li>
+      <li><strong>Chapter 6</strong> describes the complete file structure of the project.</li>
+      <li><strong>Chapter 7</strong> covers the testing methodology and test cases.</li>
+      <li><strong>Chapter 8</strong> concludes the project and discusses future scope.</li>
+    </ul>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ CHAPTER 2 ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">Chapter 2: Literature Survey</div>
+    <h2>2.1 Study</h2>
+    <p>A thorough review of existing literature and commercially available project management tools was conducted to
+      understand the state-of-the-art in enterprise project management and to identify gaps that ProjectSphere
+      addresses.</p>
+    <p><strong>Jira (Atlassian):</strong> Jira is a highly popular issue and project tracking tool used by software
+      development teams. It provides Kanban boards, sprint planning, and detailed reporting. However, it is cloud-based,
+      requires significant licensing costs, and is primarily oriented towards software development teams rather than
+      multi-discipline industrial departments.</p>
+    <p><strong>Microsoft Project:</strong> A powerful desktop-based project management tool offering Gantt charts and
+      resource management. Its limitations include the absence of real-time collaboration, high per-license costs, and a
+      steep learning curve for non-technical users.</p>
+    <p><strong>Trello:</strong> A simple Kanban board tool suitable for small teams. It lacks role-based access control,
+      department-level organisation, budget tracking, and the reporting capabilities required by an enterprise.</p>
+    <p><strong>Asana:</strong> A web-based task management platform with timelines and progress dashboards. Its
+      multi-tier hierarchical user management and department isolation features are limited compared to the custom RBAC
+      implementation in ProjectSphere.</p>
+    <p>From this study, it is evident that while several good tools exist, none are purpose-built for the specific
+      hierarchical, multi-department structure of Indian industrial enterprises with on-premise deployment requirements.
+      ProjectSphere fills this gap by offering a fully customisable, self-hosted solution.</p>
+
+    <h2>2.2 Problem Methodology</h2>
+    <p>The problem was approached using an <strong>iterative requirements analysis methodology</strong>. The following
+      steps were undertaken:</p>
+    <ol>
+      <li><strong>Domain Analysis:</strong> Studied the workflows of a multi-department enterprise, understanding how
+        project assignments flow from Unit Head to Managers to Employees.</li>
+      <li><strong>Gap Analysis:</strong> Identified the critical features missing in existing systems when applied to
+        industrial enterprise contexts.</li>
+      <li><strong>Requirements Elicitation:</strong> Compiled a structured list of functional and non-functional
+        requirements through study and analysis of enterprise workflows.</li>
+      <li><strong>Technology Selection:</strong> Selected appropriate technologies (ASP.NET Web Forms, SQL Server,
+        Bootstrap, Chart.js) based on stability, security, and ease of enterprise deployment.</li>
+      <li><strong>Iterative Development:</strong> Built and tested the system module by module (Authentication → User
+        Management → Projects → Tasks → Reports).</li>
+    </ol>
+
+    <h2>2.3 Software Engineering Paradigm</h2>
+    <p>ProjectSphere was developed following the <strong>Waterfall Software Engineering Paradigm</strong>. This model
+      was selected because the requirements were well-defined from the outset and the project scope was clear and
+      stable.</p>
+    <p>The Waterfall model progresses through the following sequential phases:</p>
+    <ol>
+      <li><strong>Requirements Analysis:</strong> Gathering and documenting all functional and non-functional
+        requirements.</li>
+      <li><strong>System Design:</strong> Creating UML diagrams, database schema, and UI wireframes.</li>
+      <li><strong>Implementation:</strong> Writing C# code-behind, SQL stored procedures, and frontend HTML/CSS/JS.</li>
+      <li><strong>Testing:</strong> Conducting unit tests, integration tests, and user acceptance testing.</li>
+      <li><strong>Deployment:</strong> Deploying the application on IIS with SQL Server.</li>
+      <li><strong>Maintenance:</strong> Bug fixes, performance optimisation, and feature enhancements.</li>
+    </ol>
+    <p>The Waterfall model ensured structured documentation at each phase and a clear development roadmap, which was
+      well-suited to the two-member team structure of this project.</p>
+
+    <h2>2.4 Software Development Life Cycle (SDLC)</h2>
+    <p>The SDLC adopted for ProjectSphere is the classical <strong>Waterfall Model</strong> with defined phase gates.
+      The project timeline spanned from January 2026 to June 2026 across six phases:</p>
+    <ul>
+      <li><strong>Phase 1 (Week 1–2):</strong> Requirements gathering, literature survey, and problem definition.</li>
+      <li><strong>Phase 2 (Week 3–4):</strong> System design — UML diagrams, database schema design, UI wireframing.
+      </li>
+      <li><strong>Phase 3 (Week 5–10):</strong> Core development — Authentication, User Management, Department
+        Management, Project and Task CRUD.</li>
+      <li><strong>Phase 4 (Week 11–14):</strong> Advanced features — Kanban board, Gantt chart, notifications, reports,
+        file management.</li>
+      <li><strong>Phase 5 (Week 15–16):</strong> Testing — functional testing, security testing, UI/UX validation.</li>
+      <li><strong>Phase 6 (Week 17–18):</strong> Documentation, final review, and submission preparation.</li>
+    </ul>
+
+    <h2>2.5 Technology Methodology</h2>
+    <h3>2.5.1 Hardware Requirements</h3>
+    <table>
+      <tr>
+        <th>Component</th>
+        <th>Minimum Requirement</th>
+        <th>Recommended</th>
+      </tr>
+      <tr>
+        <td>Processor</td>
+        <td>Intel Core i3 (2.0 GHz)</td>
+        <td>Intel Core i5/i7 (2.5 GHz+)</td>
+      </tr>
+      <tr>
+        <td>RAM</td>
+        <td>4 GB</td>
+        <td>8 GB or more</td>
+      </tr>
+      <tr>
+        <td>Storage</td>
+        <td>50 GB HDD</td>
+        <td>256 GB SSD</td>
+      </tr>
+      <tr>
+        <td>Network</td>
+        <td>LAN / 10 Mbps</td>
+        <td>100 Mbps LAN / Wi-Fi</td>
+      </tr>
+      <tr>
+        <td>Display</td>
+        <td>1280 × 768</td>
+        <td>1920 × 1080 Full HD</td>
+      </tr>
+      <tr>
+        <td>Operating System</td>
+        <td>Windows 8</td>
+        <td>Windows 10 / Windows Server 2019</td>
+      </tr>
+    </table>
+    <h3>2.5.2 Software Requirements</h3>
+    <table>
+      <tr>
+        <th>Component</th>
+        <th>Technology / Tool</th>
+        <th>Version</th>
+      </tr>
+      <tr>
+        <td>Web Framework</td>
+        <td>ASP.NET Web Forms</td>
+        <td>4.x (.NET Framework)</td>
+      </tr>
+      <tr>
+        <td>Programming Language</td>
+        <td>C# (C-Sharp)</td>
+        <td>6.0</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>Microsoft SQL Server</td>
+        <td>2012 / 2017+</td>
+      </tr>
+      <tr>
+        <td>Database IDE</td>
+        <td>SQL Server Management Studio (SSMS)</td>
+        <td>2017+</td>
+      </tr>
+      <tr>
+        <td>Development IDE</td>
+        <td>Microsoft Visual Studio</td>
+        <td>2017</td>
+      </tr>
+      <tr>
+        <td>Web Server</td>
+        <td>IIS (Internet Information Services)</td>
+        <td>8.5+</td>
+      </tr>
+      <tr>
+        <td>UI Framework</td>
+        <td>Bootstrap</td>
+        <td>4.6</td>
+      </tr>
+      <tr>
+        <td>Charting Library</td>
+        <td>Chart.js</td>
+        <td>3.9</td>
+      </tr>
+      <tr>
+        <td>Gantt Chart</td>
+        <td>dhtmlxGantt</td>
+        <td>CDN Latest</td>
+      </tr>
+      <tr>
+        <td>Drag &amp; Drop</td>
+        <td>SortableJS</td>
+        <td>1.15</td>
+      </tr>
+      <tr>
+        <td>Data Tables</td>
+        <td>DataTables.js</td>
+        <td>1.13</td>
+      </tr>
+      <tr>
+        <td>Icons</td>
+        <td>Font Awesome</td>
+        <td>6.4</td>
+      </tr>
+      <tr>
+        <td>Notifications</td>
+        <td>Toastr.js</td>
+        <td>Latest CDN</td>
+      </tr>
+      <tr>
+        <td>DOM Library</td>
+        <td>jQuery</td>
+        <td>3.6</td>
+      </tr>
+      <tr>
+        <td>Typography</td>
+        <td>Google Fonts (Inter)</td>
+        <td>Web Font</td>
+      </tr>
+      <tr>
+        <td>Browser Support</td>
+        <td>Chrome, Firefox, Edge</td>
+        <td>Latest versions</td>
+      </tr>
+    </table>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ CHAPTER 3 ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">Chapter 3: Analysis</div>
+    <h2>3.1 Identification of System Requirements</h2>
+    <p>The system requirements for ProjectSphere were identified through careful study of enterprise project management
+      workflows, analysis of existing tools, and understanding the specific needs of a multi-department industrial
+      organisation. Requirements are classified into Functional Requirements (what the system must do) and
+      Non-Functional Requirements (how the system must perform).</p>
+
+    <h2>3.2 Functional Requirements</h2>
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Module</th>
+        <th>Requirement</th>
+        <th>Role</th>
+      </tr>
+      <tr>
+        <td>FR01</td>
+        <td>Authentication</td>
+        <td>Users must be able to log in with username and password</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR02</td>
+        <td>Authentication</td>
+        <td>First-time users must be forced to change their password</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR03</td>
+        <td>Authentication</td>
+        <td>Sessions must expire after inactivity; logout must clear all session data</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR04</td>
+        <td>User Management</td>
+        <td>Unit Head must be able to create, edit, activate/deactivate users</td>
+        <td>Unit Head</td>
+      </tr>
+      <tr>
+        <td>FR05</td>
+        <td>Department Mgmt</td>
+        <td>Unit Head must be able to create and assign managers to departments</td>
+        <td>Unit Head</td>
+      </tr>
+      <tr>
+        <td>FR06</td>
+        <td>Project Mgmt</td>
+        <td>Managers and Unit Head must be able to create and edit projects</td>
+        <td>Unit Head, Manager</td>
+      </tr>
+      <tr>
+        <td>FR07</td>
+        <td>Project Mgmt</td>
+        <td>Projects must have name, code, department, dates, priority, status, and budget</td>
+        <td>Unit Head, Manager</td>
+      </tr>
+      <tr>
+        <td>FR08</td>
+        <td>Task Mgmt</td>
+        <td>Managers must be able to create tasks and assign them to employees</td>
+        <td>Manager</td>
+      </tr>
+      <tr>
+        <td>FR09</td>
+        <td>Task Mgmt</td>
+        <td>Employees must be able to update their task status and completion percentage</td>
+        <td>Employee</td>
+      </tr>
+      <tr>
+        <td>FR10</td>
+        <td>Kanban Board</td>
+        <td>The system must display tasks on a drag-and-drop Kanban board</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR11</td>
+        <td>Comments</td>
+        <td>Users must be able to post comments on task detail pages</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR12</td>
+        <td>Attachments</td>
+        <td>Users must be able to upload files to projects and tasks (max 10 MB)</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR13</td>
+        <td>Notifications</td>
+        <td>Users must receive in-app notifications for task assignments and updates</td>
+        <td>All</td>
+      </tr>
+      <tr>
+        <td>FR14</td>
+        <td>Reports</td>
+        <td>Managers and Unit Head must be able to generate and export reports as CSV</td>
+        <td>Unit Head, Manager</td>
+      </tr>
+      <tr>
+        <td>FR15</td>
+        <td>Audit Log</td>
+        <td>All critical actions must be logged with user, timestamp, and IP address</td>
+        <td>Unit Head</td>
+      </tr>
+      <tr>
+        <td>FR16</td>
+        <td>Email</td>
+        <td>The system must support SMTP email integration for notifications</td>
+        <td>Unit Head</td>
+      </tr>
+      <tr>
+        <td>FR17</td>
+        <td>Gantt Chart</td>
+        <td>Project Details must display an interactive Gantt chart timeline</td>
+        <td>All</td>
+      </tr>
+    </table>
+
+    <h2>3.3 Non-Functional Requirements</h2>
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Category</th>
+        <th>Requirement</th>
+      </tr>
+      <tr>
+        <td>NFR01</td>
+        <td>Security</td>
+        <td>Passwords must be hashed using SHA-256 before storage in the database</td>
+      </tr>
+      <tr>
+        <td>NFR02</td>
+        <td>Security</td>
+        <td>All database queries must use parameterised queries to prevent SQL injection</td>
+      </tr>
+      <tr>
+        <td>NFR03</td>
+        <td>Security</td>
+        <td>Every page must enforce role-based access; unauthorised access redirects to 403 page</td>
+      </tr>
+      <tr>
+        <td>NFR04</td>
+        <td>Performance</td>
+        <td>Dashboard page must load within 3 seconds under normal network conditions</td>
+      </tr>
+      <tr>
+        <td>NFR05</td>
+        <td>Performance</td>
+        <td>Database queries must be optimised with non-clustered indexes on key columns</td>
+      </tr>
+      <tr>
+        <td>NFR06</td>
+        <td>Usability</td>
+        <td>The UI must be responsive and function correctly on screen widths from 1024px</td>
+      </tr>
+      <tr>
+        <td>NFR07</td>
+        <td>Reliability</td>
+        <td>The system must handle database errors gracefully without exposing stack traces</td>
+      </tr>
+      <tr>
+        <td>NFR08</td>
+        <td>Scalability</td>
+        <td>The database schema must support unlimited departments, projects, and tasks</td>
+      </tr>
+      <tr>
+        <td>NFR09</td>
+        <td>Maintainability</td>
+        <td>Code must follow the DAL pattern with separated C# data-access classes per module</td>
+      </tr>
+      <tr>
+        <td>NFR10</td>
+        <td>Compatibility</td>
+        <td>The application must run on IIS 8.5+ with .NET Framework 4.x</td>
+      </tr>
+    </table>
+
+    <h2>3.4 Feasibility Study</h2>
+    <h3>3.4.1 Technical Feasibility</h3>
+    <p>The system is technically feasible. All technologies used — ASP.NET Web Forms, Microsoft SQL Server, Bootstrap,
+      Chart.js, and SortableJS — are mature, stable, and widely supported. The development team has the required
+      expertise in C#, SQL, and web development. The system can be deployed on any standard Windows Server with IIS and
+      SQL Server, both of which are commonly available in enterprise environments.</p>
+
+    <h3>3.4.2 Financial Feasibility</h3>
+    <p>The project is financially feasible as it was developed at zero licensing cost for the core framework:</p>
+    <ul>
+      <li>ASP.NET Web Forms and C# — Free (part of .NET Framework)</li>
+      <li>Visual Studio 2017 Community Edition — Free</li>
+      <li>SQL Server Express — Free (for development and small deployments)</li>
+      <li>Bootstrap, Chart.js, SortableJS, jQuery — Free (open-source, CDN)</li>
+      <li>Google Fonts, Font Awesome — Free (CDN)</li>
+    </ul>
+    <p>For production deployment, SQL Server Standard or Enterprise licensing may be required, which is a standard
+      enterprise cost already incurred by most organisations.</p>
+
+    <h3>3.4.3 Operational Feasibility</h3>
+    <p>The system is operationally feasible. The interface is designed to be intuitive and user-friendly, minimising the
+      learning curve for non-technical users such as managers and employees. Role-specific dashboards ensure that each
+      user only sees what they need, reducing cognitive load. The forced password change on first login and in-app
+      notification system further ensure smooth onboarding and daily operation.</p>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ CHAPTER 4 ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">Chapter 4: Project Planning</div>
+    <h2>4.1 Project Scheduling</h2>
+    <p>The project was executed over 18 weeks from January 2026 to June 2026. The schedule was divided into six major
+      phases aligned with the Waterfall SDLC model. The table below outlines the schedule:</p>
+    <table>
+      <tr>
+        <th>Phase</th>
+        <th>Activity</th>
+        <th>Duration</th>
+        <th>Timeline</th>
+      </tr>
+      <tr>
+        <td>Phase 1</td>
+        <td>Requirements Gathering &amp; Literature Survey</td>
+        <td>2 Weeks</td>
+        <td>Jan Week 1–2</td>
+      </tr>
+      <tr>
+        <td>Phase 2</td>
+        <td>System Design (UML, DB Schema, Wireframes)</td>
+        <td>2 Weeks</td>
+        <td>Jan Week 3–4</td>
+      </tr>
+      <tr>
+        <td>Phase 3</td>
+        <td>Core Development (Auth, Users, Depts, Projects)</td>
+        <td>6 Weeks</td>
+        <td>Feb Week 1 – Mar Week 2</td>
+      </tr>
+      <tr>
+        <td>Phase 4</td>
+        <td>Advanced Features (Kanban, Gantt, Reports, Notifs)</td>
+        <td>4 Weeks</td>
+        <td>Mar Week 3 – Apr Week 2</td>
+      </tr>
+      <tr>
+        <td>Phase 5</td>
+        <td>Testing &amp; Bug Fixing</td>
+        <td>2 Weeks</td>
+        <td>Apr Week 3–4</td>
+      </tr>
+      <tr>
+        <td>Phase 6</td>
+        <td>Documentation &amp; Final Submission</td>
+        <td>2 Weeks</td>
+        <td>May Week 1–2</td>
+      </tr>
+    </table>
+
+    <h2>4.2 Task Distribution</h2>
+    <p>The development work was distributed between the two team members based on module expertise and workload
+      balancing:</p>
+    <table>
+      <tr>
+        <th>Module / Task</th>
+        <th>Fardeen Khan</th>
+        <th>Aman Shaikh</th>
+      </tr>
+      <tr>
+        <td>Database Design &amp; SQL Schema</td>
+        <td>&#10003;</td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Authentication, Login &amp; Session Management</td>
+        <td>&#10003;</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>User Management &amp; Department Management</td>
+        <td>&#10003;</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Project Management Module (CRUD)</td>
+        <td>&#10003;</td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Task Management Module (CRUD)</td>
+        <td></td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Kanban Board (Drag &amp; Drop, AJAX)</td>
+        <td></td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Gantt Chart Integration</td>
+        <td>&#10003;</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Dashboards (Unit Head, Manager, Employee)</td>
+        <td>&#10003;</td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Notifications &amp; Email Integration</td>
+        <td></td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Reports Module &amp; CSV Export</td>
+        <td>&#10003;</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>File Upload / Download System</td>
+        <td></td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Activity Audit Log</td>
+        <td>&#10003;</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Master Page &amp; CSS Design System</td>
+        <td>&#10003;</td>
+        <td>&#10003;</td>
+      </tr>
+      <tr>
+        <td>Testing &amp; Documentation</td>
+        <td>&#10003;</td>
+        <td>&#10003;</td>
+      </tr>
+    </table>
+
+    <h2>4.3 Resource Allocation</h2>
+    <p>The following resources were allocated for the successful completion of the project:</p>
+    <table>
+      <tr>
+        <th>Resource Type</th>
+        <th>Resource</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>Human Resources</td>
+        <td>Fardeen Khan, Aman Shaikh</td>
+        <td>Full-stack development and testing</td>
+      </tr>
+      <tr>
+        <td>Development PC</td>
+        <td>Intel Core i5, 8GB RAM, 256GB SSD</td>
+        <td>Code development and testing</td>
+      </tr>
+      <tr>
+        <td>Development IDE</td>
+        <td>Visual Studio 2017</td>
+        <td>ASP.NET Web Forms development</td>
+      </tr>
+      <tr>
+        <td>Database Server</td>
+        <td>SQL Server 2017 Express (Local)</td>
+        <td>Database hosting during development</td>
+      </tr>
+      <tr>
+        <td>Version Control</td>
+        <td>Local folder backup</td>
+        <td>Code versioning</td>
+      </tr>
+      <tr>
+        <td>CDN Libraries</td>
+        <td>Bootstrap, Chart.js, jQuery, etc.</td>
+        <td>Frontend UI components</td>
+      </tr>
+      <tr>
+        <td>Reference Materials</td>
+        <td>Microsoft Docs, Stack Overflow</td>
+        <td>Technical problem solving</td>
+      </tr>
+    </table>
+
+    <h2>4.4 Risk Management</h2>
+    <table>
+      <tr>
+        <th>Risk</th>
+        <th>Likelihood</th>
+        <th>Impact</th>
+        <th>Mitigation Strategy</th>
+      </tr>
+      <tr>
+        <td>Database connection failure</td>
+        <td>Low</td>
+        <td>High</td>
+        <td>Use try-catch blocks; validate connection string in Web.config</td>
+      </tr>
+      <tr>
+        <td>SQL Injection attacks</td>
+        <td>Medium</td>
+        <td>Critical</td>
+        <td>Use parameterised ADO.NET queries throughout</td>
+      </tr>
+      <tr>
+        <td>Session hijacking</td>
+        <td>Low</td>
+        <td>High</td>
+        <td>Enforce HTTPS; use HttpOnly and Secure cookie flags</td>
+      </tr>
+      <tr>
+        <td>File upload vulnerabilities</td>
+        <td>Medium</td>
+        <td>High</td>
+        <td>Validate MIME type and extension; limit file size to 10MB</td>
+      </tr>
+      <tr>
+        <td>Browser compatibility issues</td>
+        <td>Medium</td>
+        <td>Medium</td>
+        <td>Test on Chrome, Firefox, and Edge; use Bootstrap for compatibility</td>
+      </tr>
+      <tr>
+        <td>Data loss due to system crash</td>
+        <td>Low</td>
+        <td>High</td>
+        <td>Regular database backups; transaction-based writes</td>
+      </tr>
+      <tr>
+        <td>Scope creep</td>
+        <td>Medium</td>
+        <td>Medium</td>
+        <td>Freeze requirements after Phase 2; prioritise core features</td>
+      </tr>
+      <tr>
+        <td>SMTP email failure</td>
+        <td>Medium</td>
+        <td>Low</td>
+        <td>System functions fully without email; email is optional enhancement</td>
+      </tr>
+    </table>
+
+    <h2>4.5 Milestones and Deliverables</h2>
+    <table>
+      <tr>
+        <th>Milestone</th>
+        <th>Deliverable</th>
+        <th>Target Date</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>M1 – Requirements Complete</td>
+        <td>Requirements Document, Literature Survey</td>
+        <td>Jan 14, 2026</td>
+        <td>Completed</td>
+      </tr>
+      <tr>
+        <td>M2 – Design Complete</td>
+        <td>UML Diagrams, ER Diagram, DB Schema SQL</td>
+        <td>Jan 28, 2026</td>
+        <td>Completed</td>
+      </tr>
+      <tr>
+        <td>M3 – Core System Live</td>
+        <td>Login, User Mgmt, Project &amp; Task CRUD</td>
+        <td>Mar 15, 2026</td>
+        <td>Completed</td>
+      </tr>
+      <tr>
+        <td>M4 – Advanced Features</td>
+        <td>Kanban, Gantt, Reports, Notifications</td>
+        <td>Apr 15, 2026</td>
+        <td>Completed</td>
+      </tr>
+      <tr>
+        <td>M5 – Testing Complete</td>
+        <td>Test Case Report, Bug Fix Log</td>
+        <td>Apr 30, 2026</td>
+        <td>Completed</td>
+      </tr>
+      <tr>
+        <td>M6 – Final Submission</td>
+        <td>Complete Project + Documentation</td>
+        <td>May 15, 2026</td>
+        <td>Completed</td>
+      </tr>
+    </table>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ CHAPTER 5 ═══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-title">Chapter 5: Design</div>
+    <h2>5.1 Introduction to UML</h2>
+    <p>The Unified Modelling Language (UML) is a standardised visual language used in software engineering to specify,
+      visualise, construct, and document the artefacts of a software system. UML diagrams help bridge the gap between
+      requirement analysis and actual implementation by providing a blueprint of the system that all stakeholders — from
+      clients to developers — can understand.</p>
+    <p>For ProjectSphere, the following four UML diagrams have been prepared:</p>
+    <ul>
+      <li><strong>Use Case Diagram:</strong> Illustrates the interactions between users (actors) and the system's
+        functional modules.</li>
+      <li><strong>Sequence Diagram:</strong> Shows the time-ordered sequence of messages between objects for a specific
+        use case (Task Assignment).</li>
+      <li><strong>Activity Diagram:</strong> Depicts the flow of control from one activity to another, specifically the
+        Login and Role-Based Navigation flow.</li>
+      <li><strong>Entity Relationship (ER) Diagram:</strong> Shows the structure of the database, including all entities
+        (tables), their attributes, and the relationships between them.</li>
+    </ul>
+
+    <h2>5.2 UML Diagrams</h2>
+    <h3>5.2.1 Use Case Diagram</h3>
+    <p>The Use Case Diagram for ProjectSphere identifies three primary actors — <strong>Unit Head</strong>,
+      <strong>Manager</strong>, and <strong>Employee</strong> — and maps each to the system use cases they can perform.
+      The Unit Head has the broadest access including user management, department configuration, and system-wide
+      reporting. Managers are scoped to their own department, while Employees interact primarily with their assigned
+      tasks.</p>
+    <img src="use_case_diagram.png" alt="Use Case Diagram" />
+    <p class="fig-caption">Figure 5.1: Use Case Diagram – ProjectSphere</p>
+
+    <h3>5.2.2 Sequence Diagram</h3>
+    <p>The Sequence Diagram illustrates the complete message flow for the <strong>Task Assignment</strong> use case. It
+      shows how a Manager interacts with the browser, which communicates with the <code>TaskForm.aspx</code> page, which
+      in turn calls <code>TaskDAL.cs</code> to interact with the SQL Server database. The diagram captures both the
+      data-loading sequence (GET request) and the task-saving sequence (POST request with notification dispatch).</p>
+    <img src="sequence_diagram.png" alt="Sequence Diagram" />
+    <p class="fig-caption">Figure 5.2: Sequence Diagram – Task Assignment Flow</p>
+
+    <h3>5.2.3 Activity Diagram</h3>
+    <p>The Activity Diagram models the <strong>Login and Role-Based Navigation</strong> flow. Upon providing
+      credentials, the system validates the input against the database. If credentials are invalid, an error is shown.
+      If valid, it checks whether this is the user's first login (forcing a password change if so). After successful
+      authentication, the system checks the user's role and redirects them to their respective dashboard: Admin
+      Dashboard for Unit Head, Manager Dashboard for Managers, and Employee Dashboard for Employees.</p>
+    <img src="activity_diagram.png" alt="Activity Diagram" />
+    <p class="fig-caption">Figure 5.3: Activity Diagram – Login and Role Navigation</p>
+
+    <h3>5.2.4 ER Diagram</h3>
+    <p>The Entity Relationship (ER) Diagram illustrates the complete relational database schema of ProjectSphere. The
+      central entities are <strong>tblUsers</strong>, <strong>tblProjects</strong>, and <strong>tblTasks</strong>. Users
+      belong to roles (tblRoles) and departments (tblDepartments). Projects are created by users and belong to
+      departments. Tasks belong to projects and are assigned to and by users. Supporting tables handle comments,
+      attachments, notifications, and audit logs.</p>
+    <img src="er_diagram.png" alt="ER Diagram" />
+    <p class="fig-caption">Figure 5.4: Entity Relationship Diagram – ProjectSphere Database</p>
+
+    <h3>5.2.5 Class Diagram</h3>
+    <p>The Class Diagram models both the <strong>Domain Entities</strong> representing the core business structure and
+      the <strong>Data Access Layer (DAL) Architecture</strong> orchestrating the system's database interactions. The
+      models are rendered dynamically using Mermaid.js.</p>
+
+    <h4>Domain Entities Model</h4>
+    <div class="mermaid" style="text-align:center; margin: 16pt auto;">
+      classDiagram
+      class Role {
+      +int RoleID
+      +string RoleName
+      }
+      class Department {
+      +int DeptID
+      +string DeptName
+      +string DeptCode
+      +bool IsActive
+      +int ManagerID
+      +DateTime CreatedAt
+      }
+      class User {
+      +int UserID
+      +string FullName
+      +string Email
+      +string Username
+      +string PasswordHash
+      +int RoleID
+      +int DeptID
+      +bool IsActive
+      }
+      class Project {
+      +int ProjectID
+      +string ProjectCode
+      +string ProjectName
+      +int DeptID
+      +string Priority
+      +string Status
+      +DateTime EndDate
+      }
+      class Task {
+      +int TaskID
+      +int ProjectID
+      +string TaskTitle
+      +string Priority
+      +string Status
+      +int AssignedTo
+      }
+      class TaskComment {
+      +int CommentID
+      +int TaskID
+      +int UserID
+      +string CommentText
+      }
+      class Attachment {
+      <<abstract>>
+        +int AttachmentID
+        +string FileName
+        +string FileType
+        }
+        class TaskAttachment {
+        +int TaskID
+        }
+        class ProjectAttachment {
+        +int ProjectID
+        }
+        class TaskDependency {
+        +int DependencyID
+        +int TaskID
+        +int DependsOnTaskID
+        }
+        class Notification {
+        +int NotifID
+        +int ReceiverID
+        +string Message
+        }
+
+        Attachment <|-- TaskAttachment Attachment <|-- ProjectAttachment Role "1" <-- "*" User : has Department "1"
+          <-- "*" User : belongs to Department "1" <-- "1" User : managed by Department "1" <-- "*" Project : owns
+          User "1" <-- "*" Project : creates User "1" <-- "*" Task : assigned to User "1" <-- "*" TaskComment : authors
+          User "1" <-- "*" Attachment : uploads User "1" <-- "*" Notification : receives Project "1" *-- "*" Task :
+          contains Project "1" *-- "*" ProjectAttachment : holds Task "1" *-- "*" TaskComment : has Task "1" *-- "*"
+          TaskAttachment : has Task "1" <-- "*" TaskDependency : depends on </div>
+
+          <h4>Data Access Layer (DAL) Architecture</h4>
+          <div class="mermaid" style="text-align:center; margin: 16pt auto;">
+            classDiagram
+            class UserDAL {
+            <<static>>
+              +GetAllUsers() DataTable
+              +GetUserByID(userID) DataRow
+              +CreateUser() int
+              }
+              class ProjectDAL {
+              <<static>>
+                +GetAllProjects() DataTable
+                +CreateProject() int
+                +UpdateStatus() bool
+                }
+                class TaskDAL {
+                <<static>>
+                  +GetTasksByProject() DataTable
+                  +CreateTask() int
+                  +GetOverdueTasks() DataTable
+                  }
+                  class DBHelper {
+                  <<static>>
+                    +ExecuteQuery() DataTable
+                    +ExecuteStoredProc() DataTable
+                    +ExecuteNonQuery() int
+                    +ExecuteScalar() object
+                    }
+                    class DepartmentDAL {
+                    <<static>>
+                      +GetAllDepartments() DataTable
+                      }
+
+                      UserDAL ..> DBHelper : calls
+                      ProjectDAL ..> DBHelper : calls
+                      TaskDAL ..> DBHelper : calls
+                      DepartmentDAL ..> DBHelper : calls
+          </div>
+          <p class="fig-caption">Figure 5.5: Class Diagram – Domain Entities and Data Access Architecture</p>
+
+          <h2>5.3 Database Design</h2>
+          <p>The database <strong>EnterpriseProjectMS</strong> is built on Microsoft SQL Server and consists of 11
+            primary tables with enforced referential integrity through foreign key constraints. Performance is optimised
+            with 8 non-clustered indexes on high-frequency query columns.</p>
+
+          <h3>Table: tblUsers</h3>
+          <table>
+            <tr>
+              <th>Column</th>
+              <th>Data Type</th>
+              <th>Constraint</th>
+            </tr>
+            <tr>
+              <td>UserID</td>
+              <td>INT</td>
+              <td>PRIMARY KEY, IDENTITY(1,1)</td>
+            </tr>
+            <tr>
+              <td>FullName</td>
+              <td>NVARCHAR(100)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>Email</td>
+              <td>NVARCHAR(150)</td>
+              <td>NOT NULL, UNIQUE</td>
+            </tr>
+            <tr>
+              <td>Username</td>
+              <td>NVARCHAR(50)</td>
+              <td>NOT NULL, UNIQUE</td>
+            </tr>
+            <tr>
+              <td>PasswordHash</td>
+              <td>NVARCHAR(256)</td>
+              <td>NOT NULL (SHA-256)</td>
+            </tr>
+            <tr>
+              <td>RoleID</td>
+              <td>INT</td>
+              <td>FK → tblRoles</td>
+            </tr>
+            <tr>
+              <td>DeptID</td>
+              <td>INT</td>
+              <td>FK → tblDepartments (NULL)</td>
+            </tr>
+            <tr>
+              <td>IsActive</td>
+              <td>BIT</td>
+              <td>DEFAULT 1</td>
+            </tr>
+            <tr>
+              <td>IsFirstLogin</td>
+              <td>BIT</td>
+              <td>DEFAULT 1</td>
+            </tr>
+            <tr>
+              <td>LastLoginAt</td>
+              <td>DATETIME</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>CreatedAt</td>
+              <td>DATETIME</td>
+              <td>DEFAULT GETDATE()</td>
+            </tr>
+          </table>
+
+          <h3>Table: tblProjects</h3>
+          <table>
+            <tr>
+              <th>Column</th>
+              <th>Data Type</th>
+              <th>Constraint</th>
+            </tr>
+            <tr>
+              <td>ProjectID</td>
+              <td>INT</td>
+              <td>PRIMARY KEY, IDENTITY(1,1)</td>
+            </tr>
+            <tr>
+              <td>ProjectName</td>
+              <td>NVARCHAR(200)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>ProjectCode</td>
+              <td>NVARCHAR(50)</td>
+              <td>NOT NULL, UNIQUE</td>
+            </tr>
+            <tr>
+              <td>DeptID</td>
+              <td>INT</td>
+              <td>FK → tblDepartments</td>
+            </tr>
+            <tr>
+              <td>Status</td>
+              <td>NVARCHAR(20)</td>
+              <td>Planning/Active/OnHold/Completed/Cancelled</td>
+            </tr>
+            <tr>
+              <td>Priority</td>
+              <td>NVARCHAR(20)</td>
+              <td>Low/Medium/High/Critical</td>
+            </tr>
+            <tr>
+              <td>Budget</td>
+              <td>DECIMAL(18,2)</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>StartDate</td>
+              <td>DATE</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>EndDate</td>
+              <td>DATE</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>CompletionPercent</td>
+              <td>INT</td>
+              <td>DEFAULT 0</td>
+            </tr>
+            <tr>
+              <td>CreatedBy</td>
+              <td>INT</td>
+              <td>FK → tblUsers</td>
+            </tr>
+          </table>
+
+          <h3>Table: tblTasks</h3>
+          <table>
+            <tr>
+              <th>Column</th>
+              <th>Data Type</th>
+              <th>Constraint</th>
+            </tr>
+            <tr>
+              <td>TaskID</td>
+              <td>INT</td>
+              <td>PRIMARY KEY, IDENTITY(1,1)</td>
+            </tr>
+            <tr>
+              <td>ProjectID</td>
+              <td>INT</td>
+              <td>FK → tblProjects</td>
+            </tr>
+            <tr>
+              <td>TaskTitle</td>
+              <td>NVARCHAR(200)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>AssignedTo</td>
+              <td>INT</td>
+              <td>FK → tblUsers (NULL)</td>
+            </tr>
+            <tr>
+              <td>AssignedBy</td>
+              <td>INT</td>
+              <td>FK → tblUsers</td>
+            </tr>
+            <tr>
+              <td>Status</td>
+              <td>NVARCHAR(20)</td>
+              <td>ToDo/InProgress/UnderReview/Done</td>
+            </tr>
+            <tr>
+              <td>Priority</td>
+              <td>NVARCHAR(20)</td>
+              <td>Low/Medium/High/Critical</td>
+            </tr>
+            <tr>
+              <td>DueDate</td>
+              <td>DATE</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>EstimatedHours</td>
+              <td>DECIMAL(8,2)</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>ActualHours</td>
+              <td>DECIMAL(8,2)</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>CompletionPercent</td>
+              <td>INT</td>
+              <td>DEFAULT 0</td>
+            </tr>
+          </table>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════ CHAPTER 6 ═══════════════════════════════════════════ -->
+    <div class="page">
+      <div class="chapter-title">Chapter 6: File Structure</div>
+      <p>The ProjectSphere application follows a well-organised folder structure consistent with ASP.NET Web Forms
+        conventions. Every folder and file has a specific, clearly defined purpose. The structure is described in detail
+        below:</p>
+
+      <h2>Root Level Files</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Login.aspx / .cs</td>
+          <td>Split-screen login page. Validates credentials against DB, creates session, enforces first-login password
+            change, and redirects by role.</td>
+        </tr>
+        <tr>
+          <td>Logout.aspx / .cs</td>
+          <td>Clears all session data and authentication cookies, then redirects to the Login page.</td>
+        </tr>
+        <tr>
+          <td>ChangePassword.aspx / .cs</td>
+          <td>Allows users to change their password. Mandatory for first-time login users.</td>
+        </tr>
+        <tr>
+          <td>Unauthorized.aspx</td>
+          <td>Displays a 403 Access Denied error page when a user tries to access a page beyond their role permissions.
+          </td>
+        </tr>
+        <tr>
+          <td>Web.config</td>
+          <td>Application configuration file. Contains database connection string, Forms Authentication settings,
+            session timeout, and file upload size limits.</td>
+        </tr>
+      </table>
+
+      <h2>App_Code/ — C# Utility &amp; DAL Classes</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>DBHelper.cs</td>
+          <td>Core ADO.NET database wrapper. Provides reusable methods: ExecuteScalar, ExecuteNonQuery, GetDataTable,
+            GetDataReader. All DB operations pass through this class.</td>
+        </tr>
+        <tr>
+          <td>SessionHelper.cs</td>
+          <td>Manages user session data (UserID, Role, DeptID). Provides static methods for RBAC checks: IsUnitHead(),
+            IsManager(), IsEmployee(), RedirectIfUnauthorised().</td>
+        </tr>
+        <tr>
+          <td>ActivityLogger.cs</td>
+          <td>Writes entries to tblActivityLog table. Called after every critical create, update, or delete operation to
+            maintain a complete audit trail.</td>
+        </tr>
+        <tr>
+          <td>EmailHelper.cs</td>
+          <td>Handles SMTP email sending using System.Net.Mail. Reads SMTP config from tblEmailSettings. Sends
+            HTML-formatted emails for task assignments, status changes, and system alerts.</td>
+        </tr>
+        <tr>
+          <td>FileHelper.cs</td>
+          <td>Manages file upload, download, and deletion. Validates file extensions and size (10MB limit). Stores files
+            in Uploads/Tasks/ and Uploads/Projects/ with GUID-based unique filenames.</td>
+        </tr>
+        <tr>
+          <td>NotificationHelper.cs</td>
+          <td>Creates records in tblNotifications. Called when tasks are assigned, statuses change, or comments are
+            posted. Supports notification types: TaskAssigned, StatusChange, Comment, DueSoon.</td>
+        </tr>
+        <tr>
+          <td>UserDAL.cs</td>
+          <td>Data Access Layer for tblUsers. Methods: GetAllUsers(), GetUserByID(), InsertUser(), UpdateUser(),
+            ToggleUserStatus(), ValidateLogin(), ChangePassword().</td>
+        </tr>
+        <tr>
+          <td>ProjectDAL.cs</td>
+          <td>Data Access Layer for tblProjects and tblProjectAttachments. Methods: GetProjects(), GetProjectByID(),
+            InsertProject(), UpdateProject(), DeleteProject(), GetProjectAttachments().</td>
+        </tr>
+        <tr>
+          <td>TaskDAL.cs</td>
+          <td>Data Access Layer for tblTasks, tblTaskComments, tblTaskAttachments, tblTaskDependencies. Methods:
+            GetTasks(), InsertTask(), UpdateTaskStatus(), GetTaskComments(), InsertComment().</td>
+        </tr>
+        <tr>
+          <td>DepartmentDAL.cs</td>
+          <td>Data Access Layer for tblDepartments. Methods: GetAllDepartments(), InsertDepartment(),
+            UpdateDepartment(), ToggleDepartmentStatus().</td>
+        </tr>
+        <tr>
+          <td>ReportDAL.cs</td>
+          <td>Contains complex SQL analytics queries for the Reports module. Returns aggregated DataTables for project
+            summary, task status breakdown, department performance, and employee workload reports.</td>
+        </tr>
+      </table>
+
+      <h2>Includes/ — Master Page</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>MasterPage.master</td>
+          <td>Defines the shared layout: top navigation bar, sidebar menu (role-specific), notification bell with AJAX
+            polling, and the main content placeholder. All .aspx pages inherit this layout.</td>
+        </tr>
+        <tr>
+          <td>MasterPage.master.cs</td>
+          <td>Code-behind for the master page. Binds the logged-in user's name, role badge, and unread notification
+            count to the layout on every page load.</td>
+        </tr>
+      </table>
+
+      <h2>Content/ — Stylesheet</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>app-styles.css</td>
+          <td>The complete custom CSS design system. Defines CSS custom properties (variables) for colors, typography
+            (Inter font), spacing, card styles, sidebar styles, Kanban board styles, badge colours for status/priority,
+            and responsive breakpoints.</td>
+        </tr>
+      </table>
+
+      <h2>Admin/ — Unit Head Pages</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Dashboard.aspx</td>
+          <td>Enterprise-wide KPI dashboard. Displays total projects, tasks, users, departments, budget utilisation, and
+            Chart.js pie/bar charts for project status and department performance.</td>
+        </tr>
+        <tr>
+          <td>Users.aspx</td>
+          <td>DataTables-powered user management grid. Shows all users with role, department, status badges, and action
+            buttons for Edit and Toggle Status.</td>
+        </tr>
+        <tr>
+          <td>UserForm.aspx</td>
+          <td>Add/Edit user form. Dropdowns for Role and Department, validation for email uniqueness, sets
+            IsFirstLogin=1 for new users (forcing password change on first login).</td>
+        </tr>
+        <tr>
+          <td>Departments.aspx</td>
+          <td>Department management page with list of all departments, manager assignments, and status toggle controls.
+          </td>
+        </tr>
+        <tr>
+          <td>EmailSettings.aspx</td>
+          <td>SMTP configuration form. Allows Unit Head to configure Gmail/Outlook SMTP settings with a "Send Test
+            Email" functionality to verify the connection.</td>
+        </tr>
+        <tr>
+          <td>ActivityLog.aspx</td>
+          <td>Read-only audit trail viewer. Filterable by user, date range, and action type. Displays all recorded
+            system actions with timestamp and IP address.</td>
+        </tr>
+      </table>
+
+      <h2>Manager/ &amp; Employee/ — Role Dashboards</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Manager/Dashboard.aspx</td>
+          <td>Department-scoped dashboard for managers. Shows department projects, team task workload, Chart.js bar
+            chart of team member task distribution, and recent activity within the department.</td>
+        </tr>
+        <tr>
+          <td>Employee/Dashboard.aspx</td>
+          <td>Personal task dashboard for employees. Shows assigned tasks with status, upcoming due dates, overdue
+            alerts, and a personal task completion progress chart.</td>
+        </tr>
+      </table>
+
+      <h2>Projects/ — Project Management</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>ProjectList.aspx</td>
+          <td>Displays all accessible projects. Toggleable between Table View (DataTables) and Card View (Bootstrap
+            cards). Filterable by status, priority, and department.</td>
+        </tr>
+        <tr>
+          <td>ProjectDetails.aspx</td>
+          <td>Full project detail page with description, stats, task list, Gantt chart timeline (dhtmlxGantt), and file
+            attachments section with upload and download controls.</td>
+        </tr>
+        <tr>
+          <td>ProjectForm.aspx</td>
+          <td>Add/Edit project form with full validation: project name, code uniqueness check, department selection
+            (scoped by role), start/end dates, priority, status, and budget.</td>
+        </tr>
+      </table>
+
+      <h2>Tasks/ — Task Management</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>TaskBoard.aspx</td>
+          <td>Kanban board view with four columns: To Do, In Progress, Under Review, Done. Uses SortableJS for
+            drag-and-drop; calls TaskStatusHandler.ashx via AJAX to persist status changes.</td>
+        </tr>
+        <tr>
+          <td>TaskList.aspx</td>
+          <td>Tabular task list with DataTables. Filterable by project, assignee, status, and priority. Supports inline
+            status update dropdowns.</td>
+        </tr>
+        <tr>
+          <td>TaskDetails.aspx</td>
+          <td>Full task detail page showing description, assignee, dates, progress, comment thread with posted
+            timestamps, and file attachments with upload/download/delete controls.</td>
+        </tr>
+        <tr>
+          <td>TaskForm.aspx</td>
+          <td>Add/Edit task form. Project and assignee dropdowns, date pickers, priority and status selectors, estimated
+            hours input, and task dependency multi-select.</td>
+        </tr>
+      </table>
+
+      <h2>Handlers/ — HTTP Handlers (AJAX)</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>TaskStatusHandler.ashx</td>
+          <td>Lightweight ASHX handler. Receives TaskID and new Status via AJAX POST from the Kanban board drag-drop
+            event, updates tblTasks, logs activity, and sends notification. Returns JSON success/error response.</td>
+        </tr>
+        <tr>
+          <td>NotifHandler.ashx</td>
+          <td>Polled every 30 seconds by the master page JavaScript. Returns JSON of unread notification count and
+            recent notifications for the logged-in user to update the notification bell badge.</td>
+        </tr>
+        <tr>
+          <td>FileDownload.ashx</td>
+          <td>Secure file download handler. Validates that the requesting user has access to the requested file before
+            streaming it to the browser response, preventing direct URL access.</td>
+        </tr>
+      </table>
+
+      <h2>Reports/ &amp; Database/</h2>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Reports/Reports.aspx</td>
+          <td>4-tab analytics page: Project Summary Report, Task Status Report, Department Performance Report, Employee
+            Workload Report. Each tab has filters and a CSV export button.</td>
+        </tr>
+        <tr>
+          <td>Database/CreateDatabase.sql</td>
+          <td>Complete SQL script to create the EnterpriseProjectMS database from scratch. Includes all table
+            definitions, indexes, foreign key constraints, and seed data (1 Unit Head, 5 Managers, 10 Employees, sample
+            projects and tasks).</td>
+        </tr>
+      </table>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════ CHAPTER 7 ═══════════════════════════════════════════ -->
+    <div class="page">
+      <div class="chapter-title">Chapter 7: Testing</div>
+      <h2>7.1 Testing Methodology</h2>
+      <p>Testing is a critical phase in the SDLC that ensures the developed system functions correctly, securely, and
+        reliably under all expected conditions. For ProjectSphere, a multi-level testing strategy was adopted:</p>
+      <ul>
+        <li><strong>Unit Testing:</strong> Each C# DAL method and code-behind function was tested independently with
+          known inputs and expected outputs.</li>
+        <li><strong>Integration Testing:</strong> The interaction between UI pages, code-behind, DAL classes, and the
+          SQL Server database was tested for each module.</li>
+        <li><strong>Functional Testing:</strong> All 17 functional requirements were tested against their acceptance
+          criteria using structured test cases.</li>
+        <li><strong>Security Testing:</strong> SQL injection attempts, XSS inputs, direct URL access, and session
+          manipulation were tested and validated.</li>
+        <li><strong>Usability Testing:</strong> The UI was reviewed on Chrome, Firefox, and Edge browsers for layout
+          correctness and usability.</li>
+        <li><strong>Regression Testing:</strong> After each bug fix, related modules were re-tested to ensure no new
+          defects were introduced.</li>
+      </ul>
+
+      <h2>7.2 Test Cases</h2>
+      <table>
+        <tr>
+          <th>TC#</th>
+          <th>Module</th>
+          <th>Test Description</th>
+          <th>Test Input</th>
+          <th>Expected Output</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>TC01</td>
+          <td>Login</td>
+          <td>Valid login with correct credentials</td>
+          <td>Username: admin, Password: Admin@123</td>
+          <td>Redirect to Unit Head Dashboard</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC02</td>
+          <td>Login</td>
+          <td>Invalid login – wrong password</td>
+          <td>Username: admin, Password: wrongpass</td>
+          <td>Error: "Invalid username or password"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC03</td>
+          <td>Login</td>
+          <td>Login with inactive user account</td>
+          <td>Username: inactive_user, Password: pass</td>
+          <td>Error: "Your account has been deactivated"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC04</td>
+          <td>Login</td>
+          <td>First-time login forces password change</td>
+          <td>New user credentials</td>
+          <td>Redirect to ChangePassword page</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC05</td>
+          <td>RBAC</td>
+          <td>Employee attempts to access Admin/Users.aspx</td>
+          <td>Employee session + direct URL</td>
+          <td>Redirect to Unauthorized.aspx (403)</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC06</td>
+          <td>RBAC</td>
+          <td>Manager accesses only their department data</td>
+          <td>Manager login (DeptID=2)</td>
+          <td>Only DeptID=2 projects and users are shown</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC07</td>
+          <td>User Mgmt</td>
+          <td>Unit Head creates a new user</td>
+          <td>FullName, Email, Role=Employee, Dept=3</td>
+          <td>User added to DB; appears in Users.aspx grid</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC08</td>
+          <td>User Mgmt</td>
+          <td>Create user with duplicate email</td>
+          <td>Email already in tblUsers</td>
+          <td>Error: "Email already exists in the system"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC09</td>
+          <td>Dept Mgmt</td>
+          <td>Create a new department</td>
+          <td>DeptName="IT Ops", DeptCode="ITO", Manager</td>
+          <td>Department saved; visible in dropdown lists</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC10</td>
+          <td>Project Mgmt</td>
+          <td>Manager creates a new project</td>
+          <td>Name, Code, StartDate, EndDate, Priority=High</td>
+          <td>Project saved; visible in ProjectList; ProjectCode is unique</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC11</td>
+          <td>Project Mgmt</td>
+          <td>Duplicate ProjectCode rejected</td>
+          <td>ProjectCode already in tblProjects</td>
+          <td>Error: "Project code already exists"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC12</td>
+          <td>Task Mgmt</td>
+          <td>Manager assigns task to employee</td>
+          <td>TaskTitle, ProjectID, AssignedTo=EmployeeID</td>
+          <td>Task saved; employee receives in-app notification</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC13</td>
+          <td>Kanban</td>
+          <td>Employee drags task from To Do to In Progress</td>
+          <td>Drag-drop on Kanban board</td>
+          <td>AJAX call to handler; tblTasks status updated; activity logged</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC14</td>
+          <td>Comments</td>
+          <td>User posts a comment on a task</td>
+          <td>Comment text on TaskDetails.aspx</td>
+          <td>Comment saved in tblTaskComments; displayed in thread</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC15</td>
+          <td>Attachments</td>
+          <td>Upload valid PDF file to project</td>
+          <td>PDF file (3MB) on ProjectDetails.aspx</td>
+          <td>File saved in Uploads/Projects/ with GUID name; link shown</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC16</td>
+          <td>Attachments</td>
+          <td>Upload file exceeding 10MB size limit</td>
+          <td>File &gt; 10MB</td>
+          <td>Error: "File size must not exceed 10 MB"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC17</td>
+          <td>Attachments</td>
+          <td>Upload file with invalid extension (e.g., .exe)</td>
+          <td>.exe file</td>
+          <td>Error: "File type not allowed"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC18</td>
+          <td>Reports</td>
+          <td>Export Project Summary report as CSV</td>
+          <td>Click Export CSV on Reports tab 1</td>
+          <td>Browser downloads .csv file with correct headers and data rows</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC19</td>
+          <td>Notifications</td>
+          <td>Notification bell updates without page refresh</td>
+          <td>Task assigned by another session</td>
+          <td>Notification count badge updates within 30 seconds via AJAX poll</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC20</td>
+          <td>Security</td>
+          <td>SQL Injection attempt on login form</td>
+          <td>Username: admin' OR '1'='1</td>
+          <td>Login fails; no SQL error; parameterised query prevents injection</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC21</td>
+          <td>Security</td>
+          <td>XSS input in comment field</td>
+          <td>&lt;script&gt;alert('xss')&lt;/script&gt;</td>
+          <td>Text is displayed as literal string; script is not executed</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC22</td>
+          <td>Security</td>
+          <td>Session access after logout</td>
+          <td>Click back button after logout</td>
+          <td>Session is cleared; user is redirected to Login page</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC23</td>
+          <td>Email</td>
+          <td>Email notification for task assignment</td>
+          <td>Task assigned; SMTP configured</td>
+          <td>Assignee receives HTML email with task details</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC24</td>
+          <td>Audit Log</td>
+          <td>Activity log records a project creation</td>
+          <td>New project created by Manager</td>
+          <td>Entry in tblActivityLog with UserID, timestamp, ProjectID</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC25</td>
+          <td>Dashboard</td>
+          <td>Unit Head dashboard shows correct KPIs</td>
+          <td>Login as Unit Head</td>
+          <td>Cards show correct counts for Active Projects, Tasks, Users, Depts</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC26</td>
+          <td>Change Password</td>
+          <td>Change password with mismatched confirm password</td>
+          <td>New: Pass123, Confirm: Pass456</td>
+          <td>Error: "Passwords do not match"</td>
+          <td>&#10003; Pass</td>
+        </tr>
+        <tr>
+          <td>TC27</td>
+          <td>Gantt Chart</td>
+          <td>Gantt chart renders project tasks on timeline</td>
+          <td>Open ProjectDetails.aspx for multi-task project</td>
+          <td>dhtmlxGantt renders horizontal bars with task names and dates</td>
+          <td>&#10003; Pass</td>
+        </tr>
+      </table>
+
+      <h2>7.3 Bug Log and Resolution</h2>
+      <table>
+        <tr>
+          <th>Bug#</th>
+          <th>Module</th>
+          <th>Description</th>
+          <th>Resolution</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>BUG01</td>
+          <td>Kanban</td>
+          <td>Drag-drop did not persist after browser refresh</td>
+          <td>AJAX call to TaskStatusHandler.ashx was posting wrong TaskID; fixed variable scope</td>
+          <td>Fixed</td>
+        </tr>
+        <tr>
+          <td>BUG02</td>
+          <td>Reports</td>
+          <td>CSV export included HTML tags in column values</td>
+          <td>Added Server.HtmlDecode() before writing to CSV stream</td>
+          <td>Fixed</td>
+        </tr>
+        <tr>
+          <td>BUG03</td>
+          <td>Notifications</td>
+          <td>Notification count badge not updating for Manager role</td>
+          <td>SessionHelper.GetUserID() was returning 0 for Managers; fixed session key name mismatch</td>
+          <td>Fixed</td>
+        </tr>
+        <tr>
+          <td>BUG04</td>
+          <td>File Upload</td>
+          <td>Files with uppercase extensions (e.g., .PDF) were rejected</td>
+          <td>Added .ToLower() to extension validation comparison in FileHelper.cs</td>
+          <td>Fixed</td>
+        </tr>
+        <tr>
+          <td>BUG05</td>
+          <td>Dashboard</td>
+          <td>Chart.js bar chart broke when no data was present</td>
+          <td>Added null-check in JS and passed empty array [] when DataTable has 0 rows</td>
+          <td>Fixed</td>
+        </tr>
+      </table>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════ CHAPTER 8 ═══════════════════════════════════════════ -->
+    <div class="page">
+      <div class="chapter-title">Chapter 8: Conclusion and Future Work</div>
+      <h2>8.1 Conclusion</h2>
+      <p><strong>ProjectSphere – Enterprise Project Management System</strong> is a comprehensive, production-ready,
+        web-based application that successfully addresses the core challenges of project and task management in
+        multi-department industrial organisations.</p>
+      <p>The system was developed using <strong>ASP.NET Web Forms (C#)</strong> and <strong>Microsoft SQL
+          Server</strong>, adhering to a clean three-tier architecture with a dedicated Data Access Layer (DAL) pattern.
+        The application implements a robust Role-Based Access Control (RBAC) system with three distinct user roles —
+        Unit Head, Manager, and Employee — each with a purpose-built, role-specific interface.</p>
+      <p>Key achievements of the project include:</p>
+      <ul>
+        <li>Successfully implemented a <strong>drag-and-drop Kanban board</strong> using SortableJS and AJAX handlers
+          for real-time task status management.</li>
+        <li>Integrated <strong>dhtmlxGantt</strong> for interactive project timeline visualisation within the project
+          details page.</li>
+        <li>Built a <strong>real-time notification system</strong> that polls the server every 30 seconds using AJAX,
+          providing in-app alerts without page refresh.</li>
+        <li>Implemented a complete <strong>file management system</strong> with MIME-type validation and secure
+          GUID-based file storage.</li>
+        <li>Enforced application-wide <strong>security</strong> through SHA-256 password hashing, parameterised SQL
+          queries, and role-based page guards on every ASP.NET page.</li>
+        <li>Delivered a <strong>4-tab reporting module</strong> with Chart.js visualisations and CSV export for
+          management decision-making.</li>
+        <li>Maintained a complete <strong>audit activity log</strong> for all critical system events, supporting
+          organisational accountability and compliance.</li>
+      </ul>
+      <p>All 27 test cases were executed and passed successfully. Five bugs identified during testing were resolved, and
+        the final application is stable, functional, and ready for production deployment on an IIS-based enterprise
+        intranet.</p>
+      <p>This project has provided invaluable practical experience in full-stack enterprise web development, database
+        design, software architecture, and the complete Software Development Life Cycle (SDLC). The skills and knowledge
+        gained through this project form a strong foundation for professional software development careers.</p>
+
+      <h2>8.2 Future Work</h2>
+      <p>While ProjectSphere is complete and fully functional as a major project, several enhancements can be
+        implemented in the future to further improve its capabilities:</p>
+      <ol>
+        <li><strong>Mobile Application:</strong> Develop a companion Android/iOS application using React Native or
+          Flutter, allowing employees to update task statuses and view notifications on mobile devices.</li>
+        <li><strong>Real-Time Collaboration:</strong> Integrate SignalR (ASP.NET WebSockets) to replace the current
+          polling-based notification system with true real-time push notifications and live Kanban board synchronisation
+          across multiple browser sessions.</li>
+        <li><strong>Advanced Analytics:</strong> Add predictive analytics using ML.NET or Python integration to forecast
+          project completion dates and identify at-risk tasks based on historical progress data.</li>
+        <li><strong>Time Tracking:</strong> Implement a built-in timer that employees can start and stop on tasks,
+          automatically recording actual hours and comparing against estimated hours for productivity analysis.</li>
+        <li><strong>Resource Calendar:</strong> Develop a team resource calendar view showing each member's task
+          commitments over time, helping managers prevent over-assignment of tasks.</li>
+        <li><strong>API Layer:</strong> Add a RESTful Web API (ASP.NET Web API or ASP.NET Core) to allow third-party
+          integrations with ERP systems, HRMS platforms, and BI tools such as Power BI.</li>
+        <li><strong>Cloud Deployment:</strong> Migrate from on-premise IIS to Microsoft Azure (Azure App Service + Azure
+          SQL Database) to enable scalable, cloud-hosted deployment with CI/CD pipelines.</li>
+        <li><strong>Two-Factor Authentication (2FA):</strong> Enhance security by adding TOTP-based 2FA (Google
+          Authenticator) or SMS OTP verification during login.</li>
+        <li><strong>Multi-Language Support:</strong> Implement i18n (internationalisation) for Hindi and regional
+          language support, making the system accessible to a broader range of users.</li>
+        <li><strong>Custom Workflow Builder:</strong> Allow Unit Heads to define custom task workflow stages beyond the
+          default four Kanban columns, tailoring the system to specific departmental processes.</li>
+      </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ REFERENCES ═══════════════════════════════════════════ -->
+    <div class="page">
+      <div class="chapter-title">References</div>
+      <ol style="line-height:2.2;">
+        <li>Microsoft Corporation. (2024). <em>ASP.NET Web Forms Documentation</em>. Microsoft Developer Network (MSDN).
+          Retrieved from https://docs.microsoft.com/en-us/aspnet/web-forms/</li>
+        <li>Microsoft Corporation. (2024). <em>SQL Server 2017 Documentation</em>. Microsoft Docs. Retrieved from
+          https://docs.microsoft.com/en-us/sql/sql-server/</li>
+        <li>Microsoft Corporation. (2023). <em>ADO.NET Overview</em>. Microsoft Developer Network. Retrieved from
+          https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/</li>
+        <li>Bootstrap Team. (2023). <em>Bootstrap 4.6 Documentation</em>. Retrieved from
+          https://getbootstrap.com/docs/4.6/</li>
+        <li>Chart.js Contributors. (2023). <em>Chart.js Documentation</em>. Retrieved from
+          https://www.chartjs.org/docs/latest/</li>
+        <li>DHTMLX Team. (2023). <em>dhtmlxGantt – JavaScript Gantt Chart Documentation</em>. Retrieved from
+          https://docs.dhtmlx.com/gantt/</li>
+        <li>SortableJS Contributors. (2023). <em>SortableJS Documentation</em>. Retrieved from
+          https://sortablejs.github.io/Sortable/</li>
+        <li>Sommerville, I. (2016). <em>Software Engineering</em> (10th ed.). Pearson Education Limited.</li>
+        <li>Pressman, R. S., &amp; Maxim, B. (2014). <em>Software Engineering: A Practitioner's Approach</em> (8th ed.).
+          McGraw-Hill Education.</li>
+        <li>Rumbaugh, J., Jacobson, I., &amp; Booch, G. (2004). <em>The Unified Modeling Language Reference Manual</em>
+          (2nd ed.). Addison-Wesley Professional.</li>
+        <li>jQuery Foundation. (2023). <em>jQuery API Documentation</em>. Retrieved from https://api.jquery.com/</li>
+        <li>Font Awesome. (2023). <em>Font Awesome Free Icons Documentation</em>. Retrieved from
+          https://fontawesome.com/docs</li>
+        <li>DataTables.js. (2023). <em>DataTables Documentation</em>. Retrieved from https://datatables.net/manual/</li>
+        <li>Fowler, M. (2018). <em>Patterns of Enterprise Application Architecture</em>. Addison-Wesley Professional.
+        </li>
+        <li>Google Developers. (2024). <em>Web Fundamentals – Security</em>. Retrieved from
+          https://developers.google.com/web/fundamentals/security/</li>
+      </ol>
+    </div>
+
+</body>
+
+</html>

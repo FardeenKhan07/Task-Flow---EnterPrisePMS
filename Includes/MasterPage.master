@@ -1,0 +1,261 @@
+<%@ Master Language="C#" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Enterprise PM System</asp:ContentPlaceHolder></title>
+    <meta name="description" content="Enterprise Multi-Department Project Management System" />
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.1/css/bootstrap.min.css" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+    <!-- Toastr -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <!-- App Styles -->
+    <link rel="stylesheet" href="<%=ResolveUrl("~/Content/app-styles.css")%>" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+<form runat="server" id="aspnetForm">
+<div class="app-wrapper">
+
+    <!-- ═══════════════════════════════════════
+         SIDEBAR
+    ════════════════════════════════════════ -->
+    <nav class="sidebar" id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="logo-text">
+                Enterprise PM
+                <span>Project Management</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="sidebar-nav">
+
+            <!-- MAIN -->
+            <div class="nav-section-label">Main</div>
+            <a href="<%=GetDashboardUrl()%>" id="navDashboard">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+
+            <!-- PROJECTS -->
+            <div class="nav-section-label">Projects</div>
+            <a href="<%=ResolveUrl("~/Projects/ProjectList.aspx")%>" id="navProjects">
+                <i class="fas fa-folder-open"></i> All Projects
+            </a>
+            <% if (IsManagerOrAbove) { %>
+            <a href="<%=ResolveUrl("~/Projects/ProjectForm.aspx")%>" id="navNewProject">
+                <i class="fas fa-plus-circle"></i> New Project
+            </a>
+            <% } %>
+
+            <!-- TASKS -->
+            <div class="nav-section-label">Tasks</div>
+            <a href="<%=ResolveUrl("~/Tasks/TaskBoard.aspx")%>" id="navTaskBoard">
+                <i class="fas fa-columns"></i> Task Board
+            </a>
+            <a href="<%=ResolveUrl("~/Tasks/TaskList.aspx")%>" id="navTaskList">
+                <i class="fas fa-tasks"></i> Task List
+            </a>
+            <% if (IsManagerOrAbove) { %>
+            <a href="<%=ResolveUrl("~/Tasks/TaskForm.aspx")%>" id="navNewTask">
+                <i class="fas fa-plus"></i> New Task
+            </a>
+            <% } %>
+
+            <!-- REPORTS -->
+            <% if (IsManagerOrAbove) { %>
+            <div class="nav-section-label">Analytics</div>
+            <a href="<%=ResolveUrl("~/Reports/Reports.aspx")%>" id="navReports">
+                <i class="fas fa-chart-bar"></i> Reports
+            </a>
+            <% } else { %>
+            <div class="nav-section-label">Analytics</div>
+            <a href="<%=ResolveUrl("~/Employee/MyReport.aspx")%>" id="navMyReport">
+                <i class="fas fa-chart-line"></i> My Report
+            </a>
+            <% } %>
+
+            <!-- ADMIN -->
+            <% if (IsUnitHead) { %>
+            <div class="nav-section-label">Administration</div>
+            <a href="<%=ResolveUrl("~/Admin/Departments.aspx")%>" id="navDepts">
+                <i class="fas fa-building"></i> Departments
+            </a>
+            <a href="<%=ResolveUrl("~/Admin/Users.aspx")%>" id="navUsers">
+                <i class="fas fa-users"></i> Users
+            </a>
+            <a href="<%=ResolveUrl("~/Admin/EmailSettings.aspx")%>" id="navEmail">
+                <i class="fas fa-envelope-open-text"></i> Email Settings
+            </a>
+            <a href="<%=ResolveUrl("~/Admin/ActivityLog.aspx")%>" id="navLog">
+                <i class="fas fa-history"></i> Activity Log
+            </a>
+            <% } %>
+
+        </div><!-- /sidebar-nav -->
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <a href="<%=ResolveUrl("~/ChangePassword.aspx")%>">
+                <i class="fas fa-key"></i> Change Password
+            </a>
+            <a href="<%=ResolveUrl("~/Logout.aspx")%>" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+    </nav><!-- /sidebar -->
+
+    <!-- ═══════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════ -->
+    <div class="main-content" id="mainContent">
+
+        <!-- TOP NAVBAR -->
+        <div class="top-navbar">
+
+            <!-- Mobile toggle (hidden on desktop, takes no grid space) -->
+            <button type="button" class="navbar-toggle-btn d-lg-none"
+                    onclick="toggleSidebar()"
+                    style="border:none;background:none;font-size:22px;color:var(--text-mid);cursor:pointer;padding:4px 8px;">
+                <i class="fas fa-bars"></i>
+            </button>
+            <!-- Desktop spacer: empty so grid col 1 = 0 width on desktop -->
+            <span class="d-none d-lg-block" style="display:none;"></span>
+
+            <!-- Page Title / Breadcrumb -->
+            <div class="navbar-breadcrumb">
+                <h1><asp:Literal ID="litPageTitle" runat="server">Dashboard</asp:Literal></h1>
+                <div class="breadcrumb-trail" id="breadcrumbTrail">
+                    <asp:Literal ID="litBreadcrumb" runat="server"></asp:Literal>
+                </div>
+            </div>
+
+            <!-- ── Right-side controls (bell + user) ── -->
+            <div class="navbar-right">
+
+                <!-- Live Clock -->
+                <div class="navbar-clock d-none d-md-flex">
+                    <i class="fas fa-clock"></i>
+                    <span id="navClockTime">00:00:00</span>
+                </div>
+
+                <!-- User Card + Logout (flat, no dropdown) -->
+                <div class="navbar-user-card">
+                    <div class="user-avatar">
+                        <asp:Literal ID="litAvatarInitials" runat="server">U</asp:Literal>
+                    </div>
+                    <div class="user-info d-none d-md-flex">
+                        <span class="user-name">
+                            <asp:Literal ID="litUserName" runat="server">User</asp:Literal>
+                        </span>
+                        <span class="user-role">
+                            <asp:Literal ID="litUserRole" runat="server">Role</asp:Literal>
+                        </span>
+                    </div>
+                    <a href="<%=ResolveUrl("~/Logout.aspx")%>" class="navbar-logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="d-none d-md-inline">Logout</span>
+                    </a>
+                </div>
+
+            </div><!-- /navbar-right -->
+
+        </div><!-- /top-navbar -->
+
+        <!-- PAGE CONTENT -->
+        <div class="page-body">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+    </div><!-- /main-content -->
+
+</div><!-- /app-wrapper -->
+
+<!-- Mobile Sidebar Overlay -->
+<div id="sidebarOverlay" onclick="toggleSidebar()"
+     style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:999;backdrop-filter:blur(2px);">
+</div>
+
+<!-- ── Scripts ────────────────────────────────────────────── -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.6.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script>
+    // ── Toastr defaults ────────────────────────────────────
+    toastr.options = {
+        closeButton: true, progressBar: true,
+        positionClass: 'toast-top-right',
+        timeOut: 4000, extendedTimeOut: 1500
+    };
+
+    // ── Active nav link ────────────────────────────────────────
+    (function () {
+        var path = window.location.pathname.toLowerCase();
+        document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+            var href = (link.getAttribute('href') || '').toLowerCase().split('?')[0];
+            var isMatch = href.length > 0 && path.indexOf(href) > -1;
+            if (isMatch) { link.classList.add('active'); }
+        });
+    })();
+
+    // ── Mobile sidebar toggle ───────────────────────────────
+    function toggleSidebar() {
+        var sb  = document.getElementById('sidebar');
+        var ov  = document.getElementById('sidebarOverlay');
+        sb.classList.toggle('open');
+        ov.style.display = sb.classList.contains('open') ? 'block' : 'none';
+    }
+
+    // ── Live clock ─────────────────────────────────────────────
+    function updateClock() {
+        var now = new Date();
+        var h = String(now.getHours()).padStart(2, '0');
+        var m = String(now.getMinutes()).padStart(2, '0');
+        var s = String(now.getSeconds()).padStart(2, '0');
+        var el = document.getElementById('navClockTime');
+        if (el) el.textContent = h + ':' + m + ':' + s;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ── Button ripple effect (global) ───────────────────────────
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn');
+        if (!btn) return;
+        var ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        var rect = btn.getBoundingClientRect();
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top  = (e.clientY - rect.top)  + 'px';
+        btn.style.position = 'relative';
+        btn.style.overflow = 'hidden';
+        btn.appendChild(ripple);
+        setTimeout(function() { ripple.remove(); }, 600);
+    });
+
+</script>
+
+<asp:Literal ID="litToastrScript" runat="server"></asp:Literal>
+<asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+
+</form>
+</body>
+</html>

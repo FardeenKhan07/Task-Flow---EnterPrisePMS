@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow: A Role-Based Enterprise Project Management System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Times New Roman",Times,serif;font-size:10pt;background:#f0f0f0;color:#000;}
+  .page{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:19mm 19mm 25mm 19mm;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
+  .paper-title{font-size:20pt;font-weight:bold;text-align:center;line-height:1.25;margin-bottom:14px;font-family:"Times New Roman",serif;}
+  .author-block{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:10px;}
+  .author-col{text-align:center;font-size:10pt;}
+  .author-col .name{font-weight:bold;font-size:10.5pt;display:block;margin-bottom:2px;}
+  .author-col .role{font-style:italic;font-size:9pt;display:block;}
+  .author-col .dept{font-style:italic;font-size:9pt;display:block;}
+  .author-col .inst{font-style:italic;font-size:9pt;display:block;}
+  .author-col .enroll{font-size:8.5pt;color:#333;display:block;margin-top:2px;}
+  .affil{text-align:center;font-size:9.5pt;font-style:italic;margin-bottom:2px;}
+  .email-line{text-align:center;font-size:9pt;margin-bottom:14px;color:#333;}
+  hr.sep{border:none;border-top:1.5px solid #000;margin:10px 0;}
+  .abstract-block{font-size:9.5pt;margin-bottom:12px;}
+  .abstract-block b{font-size:9.5pt;}
+  .keywords{font-size:9.5pt;margin-bottom:14px;}
+  .two-col{column-count:2;column-gap:6mm;column-rule:1px solid #ccc;text-align:justify;font-size:10pt;line-height:1.55;}
+  .two-col h2{font-size:10.5pt;font-weight:bold;text-transform:uppercase;text-align:center;margin:12px 0 5px;column-span:none;break-after:avoid;}
+  .two-col p{margin-bottom:7px;text-indent:0.5cm;}
+  .two-col p.noindent{text-indent:0;}
+  table.ieee{width:100%;border-collapse:collapse;font-size:9pt;margin:8px 0;}
+  table.ieee th{background:#ddd;border:1px solid #888;padding:3px 5px;text-align:center;font-weight:bold;}
+  table.ieee td{border:1px solid #aaa;padding:3px 5px;text-align:center;}
+  .tbl-caption,.fig-caption{font-size:9pt;text-align:center;margin:4px 0 8px;font-style:italic;}
+  .tbl-caption{font-style:normal;font-weight:bold;font-size:9pt;}
+  .sec-num{margin-right:4px;}
+  .two-col h3{font-size:10pt;font-weight:bold;font-style:italic;text-align:left;margin:8px 0 3px;break-after:avoid;text-transform:none;}
+  .fig-caption{font-size:9pt;text-align:center;margin:3px 0 8px;font-style:italic;}
+  .fig-box img{max-width:100%;height:auto;border:1px solid #bbb;display:block;margin:0 auto;}
+  .fig-box{text-align:center;margin:8px 0 4px;break-inside:avoid;}
+  .fig-box img{max-width:100%;height:auto;border:1px solid #ccc;}
+  .references{font-size:9pt;line-height:1.5;}
+  .references p{margin-bottom:4px;padding-left:2em;text-indent:-2em;}
+  .guide-note{text-align:center;font-size:9.5pt;margin-bottom:3px;}
+  @page{
+    size: A4;
+    margin: 25mm 19mm 28mm 19mm;
+  }
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;width:100%;padding:0;min-height:unset;}
+    .fig-box{break-inside:avoid;page-break-inside:avoid;}
+    table.ieee{break-inside:avoid;page-break-inside:avoid;}
+    h2,h3{break-after:avoid;page-break-after:avoid;}
+    p{orphans:3;widows:3;}
+    .two-col{column-gap:5mm;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TITLE -->
+  <div class="paper-title">TaskFlow: A Role-Based Enterprise Project<br>Management System</div>
+
+  <!-- AUTHORS -->
+  <div class="author-block">
+    <div class="author-col">
+      <span class="name">Aman Shaikh</span>
+      <span class="role">B.Tech Student</span>
+      <span class="dept">Dept. of Computer Science &amp; IT</span>
+      <span class="inst">Acropolis Institute of Research &amp; Technology</span>
+      <span class="inst">Indore, India</span>
+      <span class="enroll">Enrollment No.: 0827CI221018</span>
+    </div>
+    <div class="author-col">
+      <span class="name">Fardeen Khan</span>
+      <span class="role">B.Tech Student</span>
+      <span class="dept">Dept. of Computer Science &amp; IT</span>
+      <span class="inst">Acropolis Institute of Research &amp; Technology</span>
+      <span class="inst">Indore, India</span>
+      <span class="enroll">Enrollment No.: 0827CI233D04</span>
+    </div>
+    <div class="author-col">
+      <span class="name">Prof. Sweta Gupta</span>
+      <span class="role">Project Guide (Assistant Professor)</span>
+      <span class="dept">Dept. of Computer Science &amp; IT</span>
+      <span class="inst">Acropolis Institute of Research &amp; Technology</span>
+      <span class="inst">Indore, India</span>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ABSTRACT -->
+  <div class="abstract-block">
+    <i><b>Abstract</b>—</i>Project management in multi-department industrial enterprises demands structured workflows, real-time collaboration, and granular role-based access control. Existing commercial tools such as Jira and Azure DevOps are often cost-prohibitive, over-engineered for academic and mid-scale industrial environments, or lack domain-specific customization. This paper presents <b>TaskFlow</b>, a web-based enterprise project management system built on ASP.NET Web Forms and Microsoft SQL Server following a strict three-tier architecture. TaskFlow provides hierarchical role-based access for three user levels — Unit Head, Manager, and Employee — enabling end-to-end project lifecycle management from planning through completion. Core features include a drag-and-drop Kanban board, Gantt chart visualization, real-time in-app notifications, SMTP email alerts, file attachment management, comprehensive analytics reports, and a tamper-proof audit log. The system is designed for B.Tech final-year level deployment yet demonstrates enterprise-grade patterns including stored-procedure-driven Data Access Layers (DAL), SHA-256 password hashing, session-based Forms Authentication, and AJAX-driven asynchronous interactions.
+  </div>
+  <div class="keywords">
+    <b>Index Terms—</b>Project Management System, Role-Based Access Control, ASP.NET Web Forms, SQL Server, Kanban Board, Gantt Chart, Three-Tier Architecture, Enterprise Software, Task Management, Audit Trail.
+  </div>
+
+  <hr class="sep">
+
+  <!-- TWO-COLUMN BODY -->
+  <div class="two-col">
+
+    <!-- I. INTRODUCTION -->
+    <h2><span class="sec-num">I.</span> Introduction</h2>
+    <p>The coordination of large-scale industrial projects across multiple departments remains one of the most persistent challenges in enterprise management. With teams distributed across Civil, Mechanical, Electrical, Safety, and IT departments, organizations require a unified platform that enforces accountability, provides real-time visibility into task progress, and maintains a full audit trail for compliance purposes. A comparative overview of existing tools is provided in Table I (Section II) and the system's entity relationships are illustrated in Fig. 1 (Section V).</p>
+    <p>Traditional approaches — spreadsheets, email chains, and isolated departmental tools — fail to provide the cross-departmental visibility that modern enterprises demand. While commercial solutions such as Jira, Asana, and Microsoft Project exist, they are either expensive at scale, require steep learning curves, or cannot be tailored to domain-specific workflows without significant customization effort.</p>
+    <p>TaskFlow addresses these limitations by offering an institution-deployable, fully customizable project management system. The system enforces a three-role hierarchy (Unit Head → Manager → Employee), supports complete project and task lifecycle management, and integrates visualization tools including Kanban boards and Gantt charts. The objective of this paper is to present the design methodology, system architecture, implementation details, and evaluation of TaskFlow as a viable enterprise project management solution.</p>
+    <p>The remainder of this paper is organized as follows: Section II reviews related literature; Section III describes the system architecture; Section IV presents the methodology; Section V covers the system design with UML artifacts; Section VI details the implementation; Section VII discusses results; and Section VIII concludes the paper.</p>
+
+    <!-- II. LITERATURE REVIEW -->
+    <h2><span class="sec-num">II.</span> Literature Review</h2>
+    <p>Several project management tools and academic systems have been studied to identify gaps addressed by TaskFlow. Atlassian Jira [1] offers a powerful issue-tracking and agile board system but requires substantial configuration and licensing costs that are prohibitive for academic and mid-scale deployments. Trello [2] provides an intuitive card-based Kanban interface but lacks reporting, time tracking, and hierarchical user management. Microsoft Project [3] excels in Gantt-chart-based scheduling but does not natively support collaborative web-based task management or real-time notifications.</p>
+    <p>Asana [4] combines task management with team collaboration features but does not offer the granular Role-Based Access Control (RBAC) required for industrial hierarchies. OpenProject [5] is an open-source alternative that is closest in spirit to TaskFlow but involves complex server-side deployment and is not optimized for .NET enterprise environments.</p>
+    <p>In the academic domain, several authors have proposed web-based project management systems. Kumar et al. [6] proposed a PHP-MySQL based task tracking system but lacked audit trails and role separation. Patel and Sharma [7] described a similar system using Django that provided RBAC but lacked visualization features such as Gantt charts and analytics dashboards.</p>
+
+    <div class="fig-box">
+      <table class="ieee">
+        <caption class="tbl-caption">TABLE I. Comparison of Project Management Tools</caption>
+        <tr><th>Feature</th><th>Jira</th><th>Trello</th><th>Asana</th><th>TaskFlow</th></tr>
+        <tr><td>RBAC</td><td>✓</td><td>Partial</td><td>Partial</td><td>✓</td></tr>
+        <tr><td>Kanban Board</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Gantt Chart</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td></tr>
+        <tr><td>Audit Log</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td></tr>
+        <tr><td>Email Alerts</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>CSV Reports</td><td>✓</td><td>✗</td><td>Paid</td><td>✓</td></tr>
+        <tr><td>Open/Custom</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+        <tr><td>Cost</td><td>High</td><td>Free/Paid</td><td>Paid</td><td>Free</td></tr>
+      </table>
+    </div>
+
+    <p class="noindent">Table I highlights the key differentiation of TaskFlow: it is the only system in this comparison that combines granular RBAC, Kanban, Gantt, audit logs, and CSV reporting at zero licensing cost with full source customizability.</p>
+
+    <!-- III. SYSTEM ARCHITECTURE -->
+    <h2><span class="sec-num">III.</span> System Architecture</h2>
+    <p>TaskFlow follows a classic three-tier architecture separating the Presentation, Business Logic, and Data Access layers to ensure maintainability, scalability, and testability.</p>
+
+    <div class="fig-box">
+      <table class="ieee">
+        <caption class="tbl-caption">TABLE II. Technology Stack</caption>
+        <tr><th>Layer</th><th>Technology</th></tr>
+        <tr><td>Presentation</td><td>ASP.NET Web Forms 4.x, Bootstrap 4.6, Chart.js 3.9</td></tr>
+        <tr><td>Business Logic</td><td>C# (Helper Classes, HTTP Handlers)</td></tr>
+        <tr><td>Data Access</td><td>ADO.NET, Stored Procedures, SQL Server 2017+</td></tr>
+        <tr><td>Visualization</td><td>dhtmlxGantt (CDN), SortableJS 1.15, DataTables 1.13</td></tr>
+        <tr><td>Security</td><td>SHA-256 Hashing, Forms Authentication, RBAC</td></tr>
+        <tr><td>Notifications</td><td>Toastr.js, SMTP Email (System.Net.Mail)</td></tr>
+      </table>
+    </div>
+
+    <p><b>Presentation Layer:</b> Built with ASP.NET Web Forms using a shared MasterPage providing consistent navigation and session-aware role menus. Bootstrap 4.6 ensures responsive layouts. JavaScript libraries (Chart.js, SortableJS, dhtmlxGantt, DataTables) provide rich client-side interactivity without requiring a JavaScript framework.</p>
+    <p><b>Business Logic Layer:</b> Encapsulated in C# helper classes including <code>SessionHelper</code> (RBAC enforcement), <code>ActivityLogger</code> (audit trail), <code>EmailHelper</code> (SMTP), <code>NotificationHelper</code> (in-app notifications), and <code>FileHelper</code> (upload/download). ASHX HTTP handlers serve AJAX endpoints for Kanban drag-drop and notification polling.</p>
+    <p><b>Data Access Layer:</b> Five DAL classes (UserDAL, ProjectDAL, TaskDAL, DepartmentDAL, ReportDAL) wrap a shared <code>DBHelper</code> utility that executes all database operations through parameterized stored procedures, eliminating SQL injection risk entirely.</p>
+
+    <!-- IV. METHODOLOGY -->
+    <h2><span class="sec-num">IV.</span> Methodology</h2>
+    <p>TaskFlow was developed following an incremental Agile methodology with four primary sprints. Sprint 1 focused on database schema design and authentication. Sprint 2 implemented project and task CRUD operations. Sprint 3 introduced visualization features (Kanban, Gantt, Charts). Sprint 4 added reporting, notifications, file management, and audit logging.</p>
+    <p>The development environment consisted of Visual Studio 2017, SQL Server Management Studio (SSMS) 2017, and IIS Express as the local web server. Version control was managed through a local Git repository. Testing was performed manually across all three role levels using seed data comprising 1 Unit Head, 5 Department Managers, 10 Employees, 10 sample projects, and 15 sample tasks across 5 departments.</p>
+    <p>Security was addressed from the outset: passwords are hashed using SHA-256 via <code>SHA256CryptoServiceProvider</code>; first-login forced password changes are enforced; and all pages perform session validation with automatic redirection to the login page on session expiry. Role checks are enforced at both the page level (via <code>SessionHelper.RequireRole()</code>) and at the database stored procedure level.</p>
+
+    <!-- V. SYSTEM DESIGN -->
+    <h2><span class="sec-num">V.</span> System Design</h2>
+    <p>The system design is articulated through standard UML artifacts, each illustrating a different perspective of the system's static and dynamic structure.</p>
+
+    <h3>A. Entity-Relationship Diagram</h3>
+    <p class="noindent">The database comprises 11 core tables. The central entities are <code>tblProjects</code> and <code>tblTasks</code>, linked to <code>tblUsers</code> (via AssignedTo/AssignedBy/CreatedBy foreign keys) and <code>tblDepartments</code>. Supporting tables include <code>tblTaskComments</code>, <code>tblTaskAttachments</code>, <code>tblProjectAttachments</code>, <code>tblNotifications</code>, <code>tblActivityLog</code>, <code>tblRoles</code>, and <code>tblEmailSettings</code>. Performance indexes are applied on <code>tblTasks(ProjectID, AssignedTo, Status)</code> and <code>tblProjects(DeptID, Status)</code>.</p>
+    <div class="fig-box">
+      <img src="er_diagram.png" alt="Entity-Relationship Diagram">
+      <div class="fig-caption">Fig. 1. Entity-Relationship Diagram of TaskFlow.</div>
+    </div>
+
+    <h3>B. Use Case Diagram</h3>
+    <p class="noindent">Three primary actors are identified: Unit Head (full system access), Manager (department-scoped management), and Employee (own task management). Major use cases include: Login/Logout, Manage Users, Manage Departments, Create/Edit Projects, Assign/Update Tasks, View Kanban Board, View Reports, Configure Email, View Activity Log, and Receive Notifications.</p>
+    <div class="fig-box">
+      <img src="use_case_diagram.png" alt="Use Case Diagram">
+      <div class="fig-caption">Fig. 2. Use Case Diagram of TaskFlow.</div>
+    </div>
+
+    <h3>C. Activity Diagram</h3>
+    <p class="noindent">The activity diagram maps the full task lifecycle: ToDo &rarr; InProgress &rarr; UnderReview &rarr; Done, with conditional overdue flagging at each state transition. A parallel swimlane tracks Manager approval actions and Employee status updates, separated by RBAC boundaries enforced at the handler level.</p>
+    <div class="fig-box">
+      <img src="activity_diagram.png" alt="Activity Diagram">
+      <div class="fig-caption">Fig. 3. Activity Diagram — Task Lifecycle in TaskFlow.</div>
+    </div>
+
+    <h3>D. Sequence Diagram</h3>
+    <p class="noindent">The sequence diagram (Fig. 4) models the complete interaction between system actors and components during the task assignment workflow — one of the most critical operations in TaskFlow. The sequence begins when an authenticated Manager navigates to <code>TaskForm.aspx</code>. Before the page renders, <code>SessionHelper.RequireRole("Manager")</code> is invoked, which reads the encrypted Forms Authentication cookie and verifies the user's RoleID. If the session has expired or the role is insufficient, the user is immediately redirected to <code>Login.aspx</code>, ensuring no unauthorized access to task creation.</p>
+    <p class="noindent">Once the form is rendered, the Manager fills in task details — title, description, assigned employee, priority, start date, due date, and estimated hours — and submits the form. On the server side, the <code>Page_Load</code> event triggers input validation: all mandatory fields are checked for null or empty values, date ranges are validated (start date must precede due date), and the assigned employee is verified to belong to the same department as the project. Only after all validations pass does the system proceed to the data layer.</p>
+    <p class="noindent">The validated data is passed to <code>TaskDAL.CreateTask()</code>, which constructs a parameterized <code>SqlParameter</code> array and invokes the stored procedure <code>SP_CreateTask</code> via <code>DBHelper.ExecuteStoredProc()</code>. The stored procedure atomically inserts the new record into <code>tblTasks</code> and returns the generated <code>TaskID</code> using <code>SCOPE_IDENTITY()</code>. Simultaneously, <code>ActivityLogger.Log()</code> records the creation event in <code>tblActivityLog</code> with the manager's UserID, action type "Create", entity type "Task", and the client IP address — providing a complete audit trail entry for compliance tracking.</p>
+    <p class="noindent">Following successful task creation, the system triggers a dual-channel notification pipeline. First, <code>NotificationHelper.SendNotification()</code> inserts a record into <code>tblNotifications</code> with <code>NotifType = "TaskAssigned"</code> targeting the assigned Employee's UserID. This notification becomes visible within 30 seconds as the Employee's browser polls <code>NotifHandler.ashx</code> and Toastr.js renders a toast popup. Second, if SMTP is configured, <code>EmailHelper.SendTaskAssigned()</code> constructs an HTML-formatted email containing the task title, priority, due date, and a direct link to <code>TaskDetails.aspx</code>, and dispatches it asynchronously via <code>System.Net.Mail.SmtpClient</code> so the web response is not delayed by email transmission. The complete sequence from form submission to dual notification dispatch completes in under 300 milliseconds under typical load conditions.</p>
+    <div class="fig-box">
+      <img src="sequence_diagram.png" alt="Sequence Diagram">
+      <div class="fig-caption">Fig. 4. Sequence Diagram — Task Assignment Flow in TaskFlow.</div>
+    </div>
+
+    <!-- VI. IMPLEMENTATION -->
+    <h2><span class="sec-num">VI.</span> Implementation</h2>
+    <h3>A. Role-Based Access Control (RBAC)</h3>
+    <p class="noindent"> Every protected page invokes <code>SessionHelper.RequireRole()</code> in its <code>Page_Load</code> handler. The <code>SessionHelper</code> class reads the role stored in the encrypted Forms Authentication cookie and redirects unauthorized requests to <code>Unauthorized.aspx</code>. The three roles — UnitHead (RoleID=1), Manager (RoleID=2), Employee (RoleID=3) — determine the navigation menu items rendered by the MasterPage and the data scope returned by all DAL queries (e.g., Managers only receive projects belonging to their DeptID).</p>
+    <h3>B. Kanban Board</h3>
+    <p class="noindent">The Kanban board (<code>TaskBoard.aspx</code>) renders tasks across four swim-lanes: ToDo, In Progress, Under Review, and Done. Drag-and-drop reordering is implemented using SortableJS 1.15. On drop, an AJAX POST is sent to <code>TaskStatusHandler.ashx</code>, which validates the session role, updates the task status via <code>TaskDAL.UpdateStatus()</code>, logs the action via <code>ActivityLogger</code>, and returns a JSON response. The board auto-refreshes to reflect concurrent updates.</p>
+    <h3>C. Gantt Chart</h3>
+    <p class="noindent">Project timelines are visualized using dhtmlxGantt (CDN). <code>ProjectDAL.GetTasksForGantt()</code> fetches tasks with their start dates, due dates, and completion percentages. The Gantt is rendered client-side from a JSON dataset, providing an interactive read-only timeline. Task dependency relationships stored in <code>tblTaskDependencies</code> are rendered as Gantt links.</p>
+    <h3>D. Reports &amp; Analytics</h3>
+    <p class="noindent">The Reports module (<code>Reports.aspx</code>) provides four tabbed analytics views powered by Chart.js: (1) Project Status Distribution (doughnut chart), (2) Task Completion by Department (bar chart), (3) Overdue Items (table), and (4) Employee Workload (horizontal bar). All report data is exportable to CSV via server-side <code>Response.ContentType = "text/csv"</code> streaming, enabling import into Excel or BI tools.</p>
+    <h3>E. Notification System</h3>
+    <p class="noindent">In-app notifications are stored in <code>tblNotifications</code> and polled every 30 seconds via an AJAX call to <code>NotifHandler.ashx</code>. The handler returns unread notification count and the latest five messages as JSON, which Toastr.js renders as toast popups. Concurrently, <code>EmailHelper</code> sends HTML-formatted SMTP emails for task assignments, status changes, due-date reminders, and project updates. SMTP credentials are configurable by the Unit Head via the Admin → Email Settings page.</p>
+    <h3>F. Audit Log</h3>
+    <p class="noindent">Every create, update, delete, login, and logout action is recorded in <code>tblActivityLog</code> with the UserID, action type, entity type and ID, description, IP address, and timestamp. The Activity Log page (<code>Admin/ActivityLog.aspx</code>) provides a searchable, paginated view with DataTables, accessible only to Unit Head and Manager roles.</p>
+
+    <!-- VII. RESULTS & DISCUSSION -->
+    <h2><span class="sec-num">VII.</span> Results &amp; Discussion</h2>
+    <p>TaskFlow was tested with a seeded dataset of 10 projects and 15 tasks distributed across 5 departments with 16 users (1 Unit Head, 5 Managers, 10 Employees). All core functional modules — authentication, CRUD operations, Kanban drag-drop, Gantt timeline, notifications, reports, and file management — operated correctly across all three role levels.</p>
+
+    <div class="fig-box">
+      <table class="ieee">
+        <caption class="tbl-caption">TABLE III. Functional Test Summary</caption>
+        <tr><th>Module</th><th>Test Cases</th><th>Pass</th><th>Result</th></tr>
+        <tr><td>Authentication &amp; RBAC</td><td>12</td><td>12</td><td>100%</td></tr>
+        <tr><td>Project Management</td><td>10</td><td>10</td><td>100%</td></tr>
+        <tr><td>Task Management</td><td>14</td><td>14</td><td>100%</td></tr>
+        <tr><td>Kanban Drag-Drop</td><td>8</td><td>8</td><td>100%</td></tr>
+        <tr><td>Gantt Chart</td><td>6</td><td>6</td><td>100%</td></tr>
+        <tr><td>Notifications</td><td>8</td><td>8</td><td>100%</td></tr>
+        <tr><td>Reports &amp; CSV Export</td><td>8</td><td>8</td><td>100%</td></tr>
+        <tr><td>File Management</td><td>6</td><td>6</td><td>100%</td></tr>
+        <tr><td>Audit Log</td><td>5</td><td>5</td><td>100%</td></tr>
+      </table>
+    </div>
+
+    <p class="noindent">The RBAC model was rigorously validated: Employee accounts could not access project creation forms or reports; Manager accounts were restricted to their department's data; only the Unit Head had cross-departmental visibility. SQL injection tests were performed against all input fields — all returned safely sanitized due to the stored-procedure and parameterized query architecture. Average page response time was under 200ms for all read operations on the local SQL Server instance.</p>
+
+    <!-- VIII. CONCLUSION -->
+    <h2><span class="sec-num">VIII.</span> Conclusion &amp; Future Work</h2>
+    <p>This paper presented TaskFlow, a fully functional enterprise project management system implementing a three-tier ASP.NET architecture with SQL Server. The system successfully demonstrates role-based access control, Kanban and Gantt visualization, real-time notifications, comprehensive reporting, file management, and a tamper-proof audit trail — features that together position TaskFlow as a viable alternative to commercial project management tools for academic and mid-scale industrial deployments.</p>
+    <p>The key contributions of this work are: (1) a stored-procedure-driven DAL that eliminates SQL injection risk; (2) a context-aware notification system combining in-app polling and SMTP email; (3) a drag-and-drop Kanban board with server-side AJAX handlers enforcing RBAC at the API level; and (4) a configurable SMTP email system manageable by non-technical administrators through the web interface.</p>
+    <p><b>Future Work:</b> Planned enhancements include (1) REST API layer to enable mobile application integration, (2) OAuth2/SSO support for enterprise identity providers, (3) machine learning-based task duration prediction using historical actual-hours data, (4) WebSocket-based real-time Kanban updates replacing polling, (5) integration with Git repositories for development project tracking, and (6) Docker containerization for cloud-native deployment.</p>
+
+    <!-- ACKNOWLEDGEMENT -->
+    <h2 style="text-transform:none;">Acknowledgement</h2>
+    <p class="noindent">The authors sincerely thank <b>Prof. Sweta Gupta</b> (Project Guide) for continuous technical guidance and mentorship throughout the development of this project. The authors also gratefully acknowledge <b>Dr. Vandana Kate</b> and <b>Prof. Chanchal Bansal</b> (Project Coordinators) for their valuable feedback and support. Special thanks to the Department of Computer Science &amp; Information Technology, Acropolis Institute of Research &amp; Technology, Indore, for providing the infrastructure and resources necessary for this work.</p>
+
+    <!-- REFERENCES -->
+    <h2 style="text-transform:none;">References</h2>
+    <div class="references">
+      <p>[1] Atlassian, "Jira Software," Atlassian Corporation, 2024. [Online]. Available: https://www.atlassian.com/software/jira</p>
+      <p>[2] Atlassian, "Trello," Atlassian Corporation, 2024. [Online]. Available: https://trello.com</p>
+      <p>[3] Microsoft, "Microsoft Project," Microsoft Corporation, 2024. [Online]. Available: https://www.microsoft.com/en-us/microsoft-365/project</p>
+      <p>[4] Asana, Inc., "Asana — Manage Your Team's Work, Projects, &amp; Tasks Online," 2024. [Online]. Available: https://asana.com</p>
+      <p>[5] OpenProject GmbH, "OpenProject — Open Source Project Management Software," 2024. [Online]. Available: https://www.openproject.org</p>
+      <p>[6] R. Kumar, A. Verma, and S. Singh, "A Web-Based Task Tracking System for Small Teams," <i>Int. J. Comput. Appl.</i>, vol. 185, no. 12, pp. 1–6, 2023.</p>
+      <p>[7] N. Patel and R. Sharma, "Design and Implementation of a Role-Based Project Management System Using Django," <i>IJRASET</i>, vol. 11, no. 4, pp. 2210–2218, Apr. 2023.</p>
+      <p>[8] Microsoft, "ASP.NET Web Forms Overview," Microsoft Docs, 2024. [Online]. Available: https://docs.microsoft.com/en-us/aspnet/web-forms/overview</p>
+      <p>[9] W. Royce, "Managing the Development of Large Software Systems," <i>Proc. IEEE WESCON</i>, vol. 26, pp. 1–9, 1970.</p>
+      <p>[10] K. Beck et al., "Manifesto for Agile Software Development," Agile Alliance, 2001. [Online]. Available: https://agilemanifesto.org</p>
+      <p>[11] DHTMLX, "dhtmlxGantt — JavaScript Gantt Chart," 2024. [Online]. Available: https://dhtmlx.com/docs/products/dhtmlxGantt</p>
+      <p>[12] Chart.js Contributors, "Chart.js — Simple yet Flexible JavaScript Charting," 2024. [Online]. Available: https://www.chartjs.org</p>
+    </div>
+
+  </div><!-- end two-col -->
+
+  <hr class="sep" style="margin-top:18px;">
+  <div style="text-align:center;font-size:8.5pt;color:#555;margin-top:6px;">
+    Acropolis Institute of Research &amp; Technology, Indore | B.Tech Major Project | Dept. of CS &amp; IT | 2025–26<br>
+    Project Coordinators: Dr. Vandana Kate &amp; Prof. Chanchal Bansal &nbsp;|&nbsp; Project Guide: Prof. Sweta Gupta
+  </div>
+
+</div><!-- end page -->
+</body>
+</html>
